@@ -1,0 +1,7 @@
+{
+  "name": "eabcc-team-tests",
+  "private": true,
+  "description": "Tests the team area's database access rules on a real PostgreSQL (PGlite). Run: npm install && npm test",
+  "scripts": { "test": "node rls-test.js" },
+  "dependencies": { "@electric-sql/pglite": "0.2.17" }
+}

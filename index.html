@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>East Asia Business &amp; Culture Club</title>
+<meta name="description" content="A student initiative in founding at TUM Campus Heilbronn connecting students with China and East Asia — through culture and business. Culture is the heart. Business is the bridge.">
+<meta name="theme-color" content="#0d1024">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="East Asia Business &amp; Culture Club">
+<meta property="og:description" content="Culture is the heart. Business is the bridge. A student initiative in founding at TUM Campus Heilbronn.">
+<meta property="og:image" content="assets/img/shanghai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+<link rel="apple-touch-icon" href="assets/img/logo-icon.png">
+<link rel="preload" as="image" href="assets/img/shanghai-2000.webp" imagesrcset="assets/img/shanghai-2000.webp 1x, assets/img/shanghai-2x.webp 2x" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');if(/[?&]rec\b/.test(location.search))document.documentElement.classList.add('rec');</script>
+<script type="importmap">{"imports":{"three":"./assets/js/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="mark" href="#cover" id="homeLink" aria-label="East Asia Business and Culture Club — home">
+      <img class="logo" src="assets/img/logo-light.png" alt="East Asia Business &amp; Culture Club" width="1708" height="485">
+    </a>
+    <span class="nav-div" aria-hidden="true"></span>
+    <span class="nav-sub" data-i18n="nav.sub">Campus Heilbronn</span>
+
+    <nav class="links" id="navLinks" aria-label="Main">
+      <a href="#what" data-i18n="nav.what">What we do</a>
+      <a href="#idea" data-i18n="nav.idea">The idea</a>
+      <a href="#roadmap" data-i18n="nav.rm">Roadmap</a>
+      <a href="#team" data-i18n="nav.team">Team</a>
+      <a href="#partners" data-i18n="nav.co">Companies</a>
+    </nav>
+
+    <div class="nav-r">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="on" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
+        <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
+      </div>
+      <a href="#join" class="nav-cta" data-i18n="nav.join">Join us</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <a href="#what" data-i18n="nav.what">What we do</a>
+  <a href="#idea" data-i18n="nav.idea">The idea</a>
+  <a href="#roadmap" data-i18n="nav.rm">Roadmap</a>
+  <a href="#team" data-i18n="nav.team">Team</a>
+  <a href="#partners" data-i18n="nav.co">Companies</a>
+  <a href="#join" data-i18n="nav.join">Join us</a>
+  <a href="team/" class="menu-team" data-i18n="ft.team">Team login</a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on" aria-pressed="true" lang="en">EN</button>
+    <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
+    <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ COVER ============
+     Photomontage in depth layers: base (sky, mountains, Great Wall: never moves),
+     skyline and castle (middle ground, move slowly), near vine rows (move most).
+     Interim plate: the club's reference montage with its baked-in text removed.
+     To swap in licensed photos later, replace assets/img/cover/cover-*.webp and the masks. -->
+<section class="cover is-pre" id="cover" aria-labelledby="coverTitle">
+  <div class="cover-scene" aria-hidden="true">
+    <div class="cv cv-base"></div>
+    <div class="cv cv-skyline"></div>
+    <div class="cv cv-castle"></div>
+    <div class="cv cv-near"></div>
+  </div>
+  <div class="cover-shade" aria-hidden="true"></div>
+  <div class="cover-text">
+    <p class="cover-kicker" data-i18n="cover.k">Campus Heilbronn</p>
+    <h1 class="cover-title" id="coverTitle"><span class="ct-1">East Asia</span> <span class="ct-2">Business &amp; Culture Club</span></h1>
+  </div>
+  <a class="cover-down" href="#top" aria-label="Continue to the club page" data-i18n-aria="cover.down">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </a>
+  <script>
+  /* pick one plate for this screen, decode it, then let the layers settle (once) */
+  (function () {
+    var c = document.getElementById('cover'), w = Math.max(innerWidth, innerHeight * 1.78) * (window.devicePixelRatio || 1);
+    var src = 'assets/img/cover/cover-' + (w > 2100 ? '2x' : w > 1300 ? '2000' : '1200') + '.webp';
+    c.style.setProperty('--cv-img', 'url("' + new URL(src, document.baseURI).href + '")');
+    var go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.remove('is-pre'); }); }); };
+    var im = new Image(); im.src = src;
+    (im.decode ? im.decode() : Promise.resolve()).then(go, go);
+    setTimeout(go, 1500);
+  })();
+  </script>
+</section>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-label="East Asia Business &amp; Culture Club">
+  <h2 class="sr" data-i18n="hero.h1">East Asia Business &amp; Culture Club — a student initiative in founding at TUM Campus Heilbronn</h2>
+
+  <div class="stack" id="stack">
+    <div class="slide" data-i="0">
+      <div class="photo" style="background-image:url(assets/img/shanghai.jpg);background-image:-webkit-image-set(url(assets/img/shanghai-2000.webp) 1x, url(assets/img/shanghai-2x.webp) 2x);background-image:image-set(url(assets/img/shanghai-2000.webp) 1x, url(assets/img/shanghai-2x.webp) 2x);background-position:center 58%;top:-12%;bottom:8%"></div>
+      <div class="tint"></div>
+      <p class="gt gt-1" aria-hidden="true" data-title="hero.s1">East Asia Club</p>
+    </div>
+    <div class="slide" data-i="1">
+      <div class="photo" style="background-image:url(assets/img/beijing.jpg);background-image:-webkit-image-set(url(assets/img/beijing-2000.webp) 1x, url(assets/img/beijing-2x.webp) 2x);background-image:image-set(url(assets/img/beijing-2000.webp) 1x, url(assets/img/beijing-2x.webp) 2x);background-position:center 62%;top:-17%;bottom:12%"></div>
+      <div class="tint"></div>
+      <p class="gt gt-2" aria-hidden="true" data-title="hero.s2">Culture is the heart</p>
+    </div>
+    <div class="slide" data-i="2">
+      <div class="photo" style="background-image:url(assets/img/chongqing.jpg);background-image:-webkit-image-set(url(assets/img/chongqing-2000.webp) 1x, url(assets/img/chongqing-2x.webp) 2x);background-image:image-set(url(assets/img/chongqing-2000.webp) 1x, url(assets/img/chongqing-2x.webp) 2x);background-position:center 50%;top:-14%;bottom:9%"></div>
+      <div class="tint"></div>
+      <p class="gt gt-3" aria-hidden="true" data-title="hero.s3">Business is the bridge</p>
+    </div>
+  </div>
+  <div class="mist" id="mist" aria-hidden="true"></div>
+
+  <div class="cloud-top" id="cloudTop" aria-hidden="true"></div>
+  <div class="cloud-bank" id="cloudBank" aria-hidden="true"><i class="cl cl-back"></i><i class="cl cl-front"></i></div>
+  <div class="hero-fade" aria-hidden="true"></div>
+
+  <div class="rail" id="rail">
+    <span class="ring ring-1" aria-hidden="true"></span>
+    <span class="ring ring-2" aria-hidden="true"></span>
+    <span class="conn" aria-hidden="true"></span>
+    <div class="cap" aria-live="polite">
+      <span class="cap-bar" aria-hidden="true"></span>
+      <div class="cap-txt">
+        <p class="cap-h" data-i18n="cap.1h">Business &amp; Culture</p>
+        <p class="cap-p" data-i18n="cap.1p">A student initiative in founding at TUM Campus Heilbronn, connecting students with China and East Asia.</p>
+      </div>
+    </div>
+    <button type="button" class="thumb" data-slide="2" aria-label="Business" style="background-image:url(assets/img/chongqing-900.jpg);background-image:url(assets/img/chongqing-1600.webp);background-position:80% 42%"></button>
+    <button type="button" class="thumb" data-slide="1" aria-label="Culture" style="background-image:url(assets/img/beijing-900.jpg);background-image:url(assets/img/beijing-1600.webp);background-position:36% 62%"></button>
+    <button type="button" class="thumb" data-slide="0" aria-label="East Asia Club" style="background-image:url(assets/img/shanghai-900.jpg);background-image:url(assets/img/shanghai-1600.webp);background-position:74% 42%"></button>
+  </div>
+
+  <div class="bar" id="bar">
+    <button type="button" class="fld fld-wide" data-go="#idea">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
+      <span class="fl" data-i18n="bar.f1">TUM Campus Heilbronn</span>
+      <span class="fs" data-i18n="bar.f1s">Where we meet</span>
+    </button>
+    <button type="button" class="fld is-on" data-pop="popDates" aria-expanded="false" aria-controls="popDates">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <span class="fl" data-i18n="rm.3w">Jan – Feb 2027</span>
+      <span class="fs" data-i18n="bar.f2s">Chinese New Year night</span>
+    </button>
+    <button type="button" class="fld" data-go="#who">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.6 14.4c2.3.2 3.9 1.8 4.4 4.4"/></svg>
+      <span class="fl" data-i18n="idea.c1h">Open to all</span>
+      <span class="fs" data-i18n="bar.f3s">Membership is free</span>
+    </button>
+    <button type="button" class="fld" data-pop="popLang" aria-expanded="false" aria-controls="popLang">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5M12 3.5C9.6 6 8.5 8.8 8.5 12s1.1 6 3.5 8.5"/></svg>
+      <span class="fl" id="langLabel">English</span>
+      <span class="fs" data-i18n="bar.f4s">Website language</span>
+    </button>
+    <a class="go" href="#join" aria-label="Join us" data-i18n-aria="nav.join">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.2 13.8M21 3l-6.8 18-4-7.2L3 9.8 21 3z"/></svg>
+    </a>
+
+    <div class="pop pop-dates" id="popDates" role="dialog" aria-label="Roadmap" hidden>
+      <p class="pop-h" data-i18n="rm.h">From five people to a forum</p>
+      <ol class="pop-list">
+        <li class="now"><b data-i18n="rm.1w">Oct – Nov 2026</b><span data-i18n="rm.1h">Team &amp; concept</span><em data-i18n="rm.now">We are here</em></li>
+        <li><b data-i18n="rm.2w">Nov – Dec 2026</b><span data-i18n="rm.2h">Founding</span></li>
+        <li class="key"><b data-i18n="rm.3w">Jan – Feb 2027</b><span data-i18n="rm.3h">Launch &amp; Chinese New Year</span></li>
+        <li><b data-i18n="rm.4w">Apr – Jun 2027</b><span data-i18n="rm.4h">Build</span></li>
+        <li class="key"><b data-i18n="rm.5w">Jun – Jul 2027</b><span data-i18n="rm.5h">East Asia Forum</span></li>
+      </ol>
+      <a class="pop-link" href="#roadmap" data-i18n="bar.rm">See the roadmap</a>
+    </div>
+    <div class="pop pop-lang" id="popLang" role="dialog" aria-label="Language" hidden>
+      <button type="button" data-lang="en" lang="en"><b>English</b><span>EN</span></button>
+      <button type="button" data-lang="de" lang="de"><b>Deutsch</b><span>DE</span></button>
+      <button type="button" data-lang="zh" lang="zh"><b>中文</b><span>ZH</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE DO: programme cards ============ -->
+<section class="sec sec-what" id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" data-i18n="what.eyebrow">What we do</p>
+        <h2 class="h2" data-i18n="what.h">Two pillars, one club</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" class="chip on" data-filter="all" aria-pressed="true" data-i18n="f.all">All</button>
+        <button type="button" class="chip" data-filter="culture" aria-pressed="false"><b class="cjk" aria-hidden="true">文</b> <span data-i18n="what.ch">Culture</span></button>
+        <button type="button" class="chip" data-filter="business" aria-pressed="false"><b class="cjk" aria-hidden="true">商</b> <span data-i18n="what.bh">Business</span></button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ============ THE IDEA + GLOBE ============ -->
+<section class="sec sec-idea" id="idea">
+  <div class="wrap idea-grid">
+    <div class="idea-txt">
+      <p class="eyebrow" data-i18n="idea.eyebrow">The idea</p>
+      <h2 class="h2" data-i18n="idea.h">We connect Heilbronn with China &amp; East Asia</h2>
+      <p class="lede" data-i18n="idea.lede">More than four in five students on this campus come from abroad. Many arrive knowing little about each other&rsquo;s countries. We build the room where that changes — with food, language and film, and then with the business side: speakers, internships, first jobs.</p>
+      <ul class="principles">
+        <li><span class="pz cjk" aria-hidden="true">开</span><div><h3 data-i18n="idea.c1h">Open to all</h3><p data-i18n="idea.c1p">No selection, no interviews, no clique. Chinese, German, Korean — everybody is in if they show up. Membership is free and nobody is asked to represent a nationality.</p></div></li>
+        <li><span class="pz cjk" aria-hidden="true">言</span><div><h3 data-i18n="idea.c2h">In English</h3><p data-i18n="idea.c2p">English is our working language, because the group is international by definition. Mandarin tandems happen on the side, and everyone is welcome to join one at any level.</p></div></li>
+        <li><span class="pz cjk" aria-hidden="true">独</span><div><h3 data-i18n="idea.c3h">Independent</h3><p data-i18n="idea.c3p">We are not a branch of the Asian-European Society in Munich. That club covers all of Asia from a different campus. We are local and more focused, and we cooperate instead of compete.</p></div></li>
+      </ul>
+    </div>
+    <div class="globe-box" id="globeBox">
+      <canvas class="globe-cv" id="globe" aria-hidden="true"></canvas>
+      <div class="globe-labels" id="globeLabels" aria-hidden="true"></div>
+      <p class="globe-hint" data-i18n="globe.hint">Drag to turn the globe</p>
+      <ul class="sr">
+        <li>Heilbronn — Beijing</li><li>Heilbronn — Shanghai</li><li>Heilbronn — Guangzhou</li><li>Heilbronn — Taipei</li><li>Heilbronn — Seoul</li><li>Heilbronn — Hanoi</li><li>Heilbronn — Kuala Lumpur</li><li>Heilbronn — Singapore</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="pill-list">
+      <li class="tag tag-gold" data-i18n="idea.t1">Culture is the heart</li>
+      <li class="tag" data-i18n="idea.t2">Business is the bridge</li>
+      <li class="tag" data-i18n="idea.t3">Student-run</li>
+      <li class="tag" data-i18n="idea.t4">Politically neutral</li>
+      <li class="tag" data-i18n="idea.t5">Transparent funding</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WHY NOW: numbers ============ -->
+<section class="sec sec-why" id="why">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="why.eyebrow">Why now</p>
+    <h2 class="h2" data-i18n="why.h">The numbers behind the idea</h2>
+    <div class="counters">
+      <div class="counter rv"><div class="n" data-count="83" data-suffix="%">83%</div><div class="lbl" data-i18n="why.1l">of the students here</div><p data-i18n="why.1p">are international. More than four in five students on this campus did not grow up in Germany.</p></div>
+      <div class="counter rv"><div class="n n-red" data-count="1" data-prefix="#">#1</div><div class="lbl" data-i18n="why.2l">students from China</div><p data-i18n="why.2p">are TUM&rsquo;s largest international group. The demand already exists — the structure does not.</p></div>
+      <div class="counter rv"><div class="n n-gold" data-count="0">0</div><div class="lbl" data-i18n="why.3l">clubs on this campus</div><p data-i18n="why.3p">focus on China &amp; East Asia. That is the gap we are here to fill.</p></div>
+    </div>
+    <p class="source" data-i18n="why.src">Sources: TUM Campus Heilbronn, winter semester 2024/25 (approx. 1,000 students, approx. 83% international); TUM Global Network (students from China as the largest international group); own review of the campus club landscape, October 2026. Figures are indicative and will be re-checked against current campus statistics.</p>
+  </div>
+</section>
+
+<!-- ============ WHO ============ -->
+<section class="sec sec-who" id="who">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="who.eyebrow">Who it&rsquo;s for</p>
+    <h2 class="h2" data-i18n="who.h">Three groups, one table</h2>
+    <div class="who-grid">
+      <article class="who rv">
+        <span class="who-z cjk" aria-hidden="true">家</span>
+        <p class="tagline" data-i18n="who.1t">Students from East Asia</p>
+        <h3 data-i18n="who.1h">A home on campus, and a way in</h3>
+        <ul class="ticks"><li data-i18n="who.1a">A place that feels like yours, far from home.</li><li data-i18n="who.1b">Language exchange that does not feel like a lesson.</li><li data-i18n="who.1c">Direct contact to regional German employers.</li></ul>
+      </article>
+      <article class="who rv">
+        <span class="who-z cjk" aria-hidden="true">友</span>
+        <p class="tagline" data-i18n="who.2t">German &amp; international students</p>
+        <h3 data-i18n="who.2h">Curious about the region</h3>
+        <ul class="ticks"><li data-i18n="who.2a">Culture and language without the tourist clichés.</li><li data-i18n="who.2b">Career insight into markets you were always curious about.</li><li data-i18n="who.2c">Friends from four or five countries at the same table.</li></ul>
+      </article>
+      <article class="who rv">
+        <span class="who-z cjk" aria-hidden="true">企</span>
+        <p class="tagline" data-i18n="who.3t">Companies in Heilbronn-Franken</p>
+        <h3 data-i18n="who.3h">Partners, not members</h3>
+        <ul class="ticks"><li data-i18n="who.3a">Access to multilingual student talent (German, English, Mandarin).</li><li data-i18n="who.3b">A stage to speak to students directly.</li><li data-i18n="who.3c">A local network that keeps talking after the event ends.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP + LANTERNS ============ -->
+<section class="sec sec-rm" id="roadmap">
+  <div class="lantern-box" id="lanternBox" aria-hidden="true"><canvas id="lanterns"></canvas></div>
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="rm.eyebrow">Roadmap</p>
+    <h2 class="h2" data-i18n="rm.h">From five people to a forum</h2>
+    <ol class="tl" id="timeline">
+      <li class="tl-item now"><span class="tl-dot" aria-hidden="true"></span><p class="when" data-i18n="rm.1w">Oct – Nov 2026</p><h3 data-i18n="rm.1h">Team &amp; concept</h3><p data-i18n="rm.1p">Five founding members, a name, and a written concept.</p><span class="flag flag-now" data-i18n="rm.now">We are here</span></li>
+      <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><p class="when" data-i18n="rm.2w">Nov – Dec 2026</p><h3 data-i18n="rm.2h">Founding</h3><p data-i18n="rm.2p">Registration, accreditation by the student council, and our first posts going live.</p></li>
+      <li class="tl-item key" id="tlNewYear"><span class="tl-dot" aria-hidden="true"></span><p class="when" data-i18n="rm.3w">Jan – Feb 2027</p><h3 data-i18n="rm.3h">Launch &amp; Chinese New Year</h3><p data-i18n="rm.3p">Kick-off event, then the Chinese New Year night — our first real evening.</p><span class="flag flag-red" data-i18n="rm.3f">Highlight</span></li>
+      <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><p class="when" data-i18n="rm.4w">Apr – Jun 2027</p><h3 data-i18n="rm.4h">Build</h3><p data-i18n="rm.4p">Monthly events, speaker series, and our first company visit in the region.</p></li>
+      <li class="tl-item key"><span class="tl-dot" aria-hidden="true"></span><p class="when" data-i18n="rm.5w">Jun – Jul 2027</p><h3 data-i18n="rm.5h">East Asia Forum</h3><p data-i18n="rm.5p">Our flagship: companies, keynotes and networking in one room.</p><span class="flag flag-gold" data-i18n="rm.5f">Flagship</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TEAM (paper band) ============ -->
+<section class="sec sec-team paper" id="team">
+  <div class="wrap">
+    <div class="team-head">
+      <div>
+        <p class="eyebrow" data-i18n="tm.eyebrow">Founding team</p>
+        <h2 class="h2" data-i18n="tm.h">Five founding members, one team</h2>
+      </div>
+      <p class="lede" data-i18n="tm.lede">Daniel, Linzhe Wu, Flynn, Zihao and Amelie are building the club together. The founding team is complete — new members and new ideas are always welcome.</p>
+    </div>
+    <div class="seats">
+      <article class="seat rv"><span class="ini" aria-hidden="true">D</span><span class="badge badge-red" data-i18n="tm.b1">Founder</span><h3>Daniel</h3><p class="role" data-i18n="tm.n1">Head of Partnerships</p><p data-i18n="tm.p1">Concept, pitch deck, first drafts of everything.</p><p class="deg" data-i18n="tm.degree">B.Sc. Management &amp; Data Science</p></article>
+      <article class="seat rv"><span class="ini" aria-hidden="true">L</span><span class="badge badge-red" data-i18n="tm.b2">Co-Founder</span><h3>Linzhe Wu</h3><p class="role">&nbsp;</p><p data-i18n="tm.p2">Building the club together and shaping its direction.</p><p class="deg" data-i18n="tm.degree">B.Sc. Management &amp; Data Science</p></article>
+      <article class="seat rv"><span class="ini" aria-hidden="true">F</span><span class="badge" data-i18n="tm.member">Founding Member</span><h3>Flynn</h3><p class="role" data-i18n="tm.n3">Head of Finance</p><p data-i18n="tm.p3">Budgeting, funding and transparent financial planning for the club.</p><p class="deg" data-i18n="tm.degree">B.Sc. Management &amp; Data Science</p></article>
+      <article class="seat rv"><span class="ini" aria-hidden="true">Z</span><span class="badge" data-i18n="tm.member">Founding Member</span><h3>Zihao</h3><p class="role" data-i18n="tm.n4">Head of Events &amp; Marketing</p><p data-i18n="tm.p4">Cultural events, festivals and language tandems — plus social media, promotion and the club’s public presence.</p><p class="deg" data-i18n="tm.degree">B.Sc. Management &amp; Data Science</p></article>
+      <article class="seat rv"><span class="ini" aria-hidden="true">A</span><span class="badge" data-i18n="tm.member">Founding Member</span><h3>Amelie</h3><p class="role" data-i18n="tm.n7">Head of Operations</p><p data-i18n="tm.p7">Member onboarding, room bookings, registrations and volunteer coordination — keeping the club running smoothly.</p></article>
+      <article class="seat seat-idea rv"><span class="ini ini-idea" aria-hidden="true">+</span><span class="badge" data-i18n="tm.b6">Your idea?</span><h3 data-i18n="tm.n6">Propose your own role</h3><p data-i18n="tm.p6">Language tandems, design, research — if you see a role we have not thought of, bring it.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="sec sec-pa" id="partners">
+  <div class="wrap">
+    <div class="pa-grid">
+      <div>
+        <p class="eyebrow" data-i18n="pa.eyebrow">For companies</p>
+        <h2 class="h2" data-i18n="pa.h">What a partnership looks like</h2>
+        <p class="lede" data-i18n="pa.lede">Heilbronn-Franken is full of mid-sized companies that already do business with East Asia — and few of them have a direct channel to the students on this campus. That is what we offer.</p>
+        <div class="contact-row">
+          <a class="btn btn-gold" href="mailto:eastasiabusinessclub@gmail.com?subject=Partnership%20%E2%80%93%20East%20Asia%20Business%20%26%20Culture%20Club" data-i18n="pa.cta">Get in touch</a>
+          <p class="hint" data-i18n="pa.note">We are still in founding and are not asking for sponsorship. We are asking for a conversation — a talk, a visit, or a contact at your company.</p>
+        </div>
+      </div>
+      <div class="offers">
+        <article class="offer rv"><span class="oz cjk" aria-hidden="true">才</span><div><h3 data-i18n="pa.1h">Multilingual talent</h3><p data-i18n="pa.1p">Students who speak German, English and Mandarin, understand how your markets work, and want to work in them.</p></div></article>
+        <article class="offer rv"><span class="oz cjk" aria-hidden="true">讲</span><div><h3 data-i18n="pa.2h">Speaker slots</h3><p data-i18n="pa.2p">A 20 to 30-minute talk in front of an international audience — future hires of the region, in one room.</p></div></article>
+        <article class="offer rv"><span class="oz cjk" aria-hidden="true">访</span><div><h3 data-i18n="pa.3h">Company visits</h3><p data-i18n="pa.3p">Small groups, real premises, real questions. The recruiting format students remember.</p></div></article>
+      </div>
+    </div>
+
+    <div class="pl-head">
+      <h3 data-i18n="pa.pl">Planned partners</h3>
+      <span class="tag" data-i18n="pa.ps">First contacts in autumn 2026 — no commitments yet</span>
+    </div>
+    <ul class="partners">
+      <li><span class="zh cjk">学生会</span><span class="en" data-i18n="pa.p1">Student Council Heilbronn</span><span class="st" data-i18n="pa.s1">Accreditation</span></li>
+      <li><span class="zh cjk">合作</span><span class="en">AES Munich</span><span class="st" data-i18n="pa.s2">Cooperation</span></li>
+      <li><span class="zh cjk">文化</span><span class="en">China Kultur-Kreis e.V.</span><span class="st" data-i18n="pa.s3">Cultural network</span></li>
+      <li><span class="zh cjk">北京</span><span class="en">TUM Beijing</span><span class="st" data-i18n="pa.s4">Alumni &amp; speakers</span></li>
+      <li><span class="zh cjk">创业</span><span class="en">Campus Founders</span><span class="st" data-i18n="pa.s5">Founders &amp; startups</span></li>
+      <li><span class="zh cjk">企业</span><span class="en" data-i18n="pa.p6">Regional companies</span><span class="st" data-i18n="pa.s6">To be confirmed</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ JOIN + SEAL ============ -->
+<section class="sec sec-join" id="join">
+  <div class="wrap join-grid">
+    <div class="join-txt">
+      <p class="eyebrow" data-i18n="jn.eyebrow">Join us</p>
+      <h2 class="h2" data-i18n="jn.h">Five people is all it takes</h2>
+      <p class="lede" data-i18n="jn.lede">You do not need to be Chinese, business-minded or a culture buff. If you want this to exist, put your name down. We will announce the first founders&rsquo; meeting soon and let you know personally.</p>
+      <a class="mail-line" href="mailto:eastasiabusinessclub@gmail.com"><span data-i18n="ft.contact">Email</span> <b>eastasiabusinessclub@gmail.com</b></a>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <div class="sheet-head">
+        <div>
+          <p class="sheet-k" data-i18n="f.head">Application</p>
+          <p class="sheet-h" data-i18n="f.headp">Members · 2026/27</p>
+        </div>
+        <div class="seal-box" id="sealBox">
+          <canvas id="seal" aria-hidden="true"></canvas>
+          <span class="seal-hint" data-i18n="seal.hint">Press the seal</span>
+        </div>
+      </div>
+
+      <form class="form-grid" id="joinForm" action="https://formspree.io/f/xbggjwey" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New application – East Asia Business &amp; Culture Club">
+        <input type="hidden" name="language" id="f-lang" value="en">
+        <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this field empty</label><input type="text" id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="field">
+          <label for="f-name"><span data-i18n="f.name">Name</span> <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required data-i18n-ph="ph.name" placeholder="Your full name">
+          <span class="err" id="e-name"></span>
+        </div>
+        <div class="field">
+          <label for="f-email"><span data-i18n="f.email">Email</span> <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+          <span class="err" id="e-email"></span>
+        </div>
+        <div class="field">
+          <label for="f-program"><span data-i18n="f.program">Study programme</span> <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-program" name="program" type="text" required data-i18n-ph="ph.program" placeholder="B.Sc. Management &amp; Data Science">
+          <span class="err" id="e-program"></span>
+        </div>
+        <div class="field">
+          <label for="f-semester"><span data-i18n="f.semester">Semester</span> <span class="req" aria-hidden="true">*</span></label>
+          <select id="f-semester" name="semester" required>
+            <option value="" data-i18n="opt.choose">Choose…</option>
+            <option value="1st semester" data-i18n="sem.1">1st semester</option>
+            <option value="2nd semester" data-i18n="sem.2">2nd semester</option>
+            <option value="3rd semester" data-i18n="sem.3">3rd semester</option>
+            <option value="4th semester" data-i18n="sem.4">4th semester</option>
+            <option value="5th semester or later" data-i18n="sem.5">5th semester or later</option>
+            <option value="Master / doctoral" data-i18n="sem.6">Master&rsquo;s / doctoral</option>
+            <option value="Exchange / other" data-i18n="sem.7">Exchange / other</option>
+          </select>
+          <span class="err" id="e-semester"></span>
+        </div>
+        <div class="field full">
+          <label for="f-role"><span data-i18n="f.role">Role of interest</span> <span class="req" aria-hidden="true">*</span></label>
+          <select id="f-role" name="role" required>
+            <option value="" data-i18n="opt.choose">Choose…</option>
+            <option value="Member" data-i18n="role.m">Member — I just want to join in</option>
+            <option value="Other – own idea" data-i18n="role.o">Other — I have an idea</option>
+          </select>
+          <span class="err" id="e-role"></span>
+        </div>
+        <div class="field full">
+          <label for="f-message" data-i18n="f.message">Short message</label>
+          <textarea id="f-message" name="message" rows="3" data-i18n-ph="ph.message" placeholder="What are you studying, and what would you bring to the club? A sentence is enough."></textarea>
+          <span class="hint" data-i18n="f.hint">Optional — but it makes the first conversation much easier.</span>
+        </div>
+        <div class="field full">
+          <label class="consent" for="f-consent">
+            <input id="f-consent" name="consent" type="checkbox" value="yes" required>
+            <span data-i18n="f.consent">I agree that my details may be used to process this application and to contact me about the founding of this club. They will not be shared with third parties and will be deleted once the founding process is complete. Details in the <a href="datenschutz.html">privacy policy</a>.</span>
+          </label>
+          <span class="err" id="e-consent"></span>
+        </div>
+        <div class="field full">
+          <button class="btn btn-red btn-wide" type="submit" id="f-submit" data-i18n="f.submit">Send application</button>
+        </div>
+        <div class="field full form-msg" id="formMsg" role="status" aria-live="polite" hidden>
+          <p id="formMsgText"></p>
+          <pre id="formSummary" hidden></pre>
+          <div class="cta">
+            <a class="btn btn-red btn-sm" id="mailBtn" hidden href="#" data-i18n="f.mail">Open in email app</a>
+            <button class="btn btn-line btn-sm" type="button" id="copyBtn" hidden data-i18n="f.copy">Copy my application</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="assets/img/logo-light.png" alt="East Asia Business &amp; Culture Club" width="1708" height="485" loading="lazy">
+        <p class="foot-claim" data-i18n="ft.claim">Culture is the heart · Business is the bridge</p>
+        <p class="foot-desc" data-i18n="ft.desc">Student initiative in founding at TUM Campus Heilbronn. Open to everyone, student-run, politically neutral, transparently funded. Working language: English.</p>
+      </div>
+      <div>
+        <p class="foot-h" data-i18n="ft.nav">Navigation</p>
+        <a href="#what" data-i18n="nav.what">What we do</a>
+        <a href="#idea" data-i18n="nav.idea">The idea</a>
+        <a href="#roadmap" data-i18n="nav.rm">Roadmap</a>
+        <a href="#team" data-i18n="nav.team">Team</a>
+        <a href="#join" data-i18n="nav.join">Join us</a>
+      </div>
+      <div>
+        <p class="foot-h" data-i18n="ft.legal">Legal</p>
+        <a href="impressum.html" data-i18n="ft.imp">Imprint (Impressum)</a>
+        <a href="datenschutz.html" data-i18n="ft.priv">Privacy policy (Datenschutz)</a>
+        <a href="team/" data-i18n="ft.team">Team login</a>
+        <a href="mailto:eastasiabusinessclub@gmail.com">eastasiabusinessclub@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 East Asia Business &amp; Culture Club · <span data-i18n="ft.c">student initiative in founding</span></span>
+      <span data-i18n="ft.note">Not affiliated with or endorsed by TUM.</span>
+      <span class="credit">Photo “Heilbronn at night”: <a href="https://commons.wikimedia.org/wiki/File:Heilbronn_at_night_1.jpg">Hagen + Tine Graf</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DETAIL VIEW (shared-element target) ============ -->
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="detail-band" id="dBand" aria-hidden="true"></div>
+  <div class="wrap detail-in">
+    <nav class="crumbs d-rv" aria-label="Breadcrumb">
+      <button type="button" class="crumb-home" id="dHome" data-i18n="d.home">Home</button><span aria-hidden="true">›</span>
+      <span data-i18n="what.h">Two pillars, one club</span><span aria-hidden="true">›</span>
+      <span id="dPillar">Culture</span><span aria-hidden="true">›</span>
+      <span class="crumb-last" id="dCrumb">—</span>
+    </nav>
+    <div class="d-head" id="dHead">
+      <p class="eyebrow d-rv" id="dKicker">Culture</p>
+      <h2 class="d-title d-rv" id="dTitle">—</h2>
+      <p class="d-by d-rv"><span class="ini ini-sm" id="dIni" aria-hidden="true">Z</span><span data-i18n="d.by">Organised by</span> <b id="dBy">Zihao</b> · <span id="dRole">—</span></p>
+    </div>
+    <div class="detail-grid">
+      <div class="d-left">
+        <div class="d-main" id="dMain"><img id="dImg" alt=""></div>
+        <div class="d-facts d-rv">
+          <div class="fact"><span data-i18n="d.when">When</span><b id="dWhen">—</b></div>
+          <div class="fact"><span data-i18n="d.where">Where</span><b id="dWhere">—</b></div>
+          <div class="fact"><span data-i18n="d.lang">Language</span><b id="dLang">—</b></div>
+        </div>
+      </div>
+      <div class="d-right">
+        <h3 class="d-h d-h-first d-rv" data-i18n="d.about">About this</h3>
+        <p class="d-about d-rv" id="dAbout">—</p>
+        <div class="d-card d-rv">
+          <div class="d-price"><b data-i18n="d.free">Free</b><span data-i18n="d.freep">for everyone on campus</span></div>
+          <button type="button" class="btn btn-red btn-wide" id="dJoin" data-i18n="d.cta">Put my name down</button>
+          <p class="d-note" data-i18n="d.note">Dates are planned and will be confirmed after the founding.</p>
+        </div>
+      </div>
+    </div>
+    <div class="d-more d-rv">
+      <h3 class="d-h" data-i18n="d.more">More from the club</h3>
+      <div class="cards cards-3" id="dMore"></div>
+    </div>
+  </div>
+  <button type="button" class="d-close" id="dClose" aria-label="Back" data-i18n-aria="d.back">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+</div>
+
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script type="module" src="assets/js/scenes.js"></script>
+</body>
+</html>
