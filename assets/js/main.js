@@ -44,6 +44,7 @@
       "f.all": "Alle", "globe.hint": "Ziehen, um den Globus zu drehen",
       "f.head": "Bewerbung", "f.headp": "Mitglieder · 2026/27", "seal.hint": "Drück auf das Siegel",
       "cover.k": "Campus Heilbronn", "cover.down": "Weiter zur Club-Seite", "ft.team": "Team-Login",
+      "menu.pages": "Auf dieser Seite", "menu.members": "Mitglieder", "menu.contact": "Kontakt", "menu.imp": "Impressum", "menu.priv": "Datenschutz",
       "tm.h": "Fünf Gründungsmitglieder, ein Team",
       "tm.lede": "Daniel, Linzhe Wu, Flynn, Zihao und Amelie bauen den Club gemeinsam auf. Das Gründungsteam ist komplett – neue Mitglieder und neue Ideen sind jederzeit willkommen.",
       "tm.n7": "Head of Operations", "tm.p7": "Neue Mitglieder einbinden, Räume buchen, Anmeldungen verwalten und Helfer koordinieren – für reibungslose Abläufe im Club.",
@@ -75,6 +76,7 @@
       "f.all": "全部", "globe.hint": "拖动旋转地球",
       "f.head": "申请", "f.headp": "成员 · 2026/27", "seal.hint": "按下印章",
       "cover.k": "海尔布隆校区", "cover.down": "继续浏览社团页面", "ft.team": "团队登录",
+      "menu.pages": "本页内容", "menu.members": "成员", "menu.contact": "联系我们", "menu.imp": "版本说明", "menu.priv": "隐私政策",
       "tm.h": "五位创始成员，<br>一个团队",
       "tm.lede": "Daniel、Linzhe Wu、Flynn、Zihao 和 Amelie 正在共同创办社团。创始团队已经组建完成——随时欢迎新成员和新想法。",
       "tm.n7": "运营负责人", "tm.p7": "欢迎新成员，预订场地，管理报名并协调志愿者，让社团运转顺畅。",
@@ -201,7 +203,7 @@
   /* =========================================================
      Navigation + menu
      ========================================================= */
-  var nav = $("#nav"), burger = $("#burger"), menu = $("#menu");
+  var nav = $("#nav"), burger = $("#burger"), menu = $("#menu"), wideMenu = window.matchMedia("(min-width: 1121px)");
   function closeMenu() {
     if (!menu || menu.hidden) return;
     menu.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Open menu");
@@ -212,10 +214,17 @@
       var open = menu.hidden;
       menu.hidden = !open; burger.setAttribute("aria-expanded", open ? "true" : "false");
       burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      document.body.classList.toggle("lock", open);
+      document.body.classList.toggle("lock", open && !wideMenu.matches);
       updateNav();
     });
     $$("#menu a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+    /* wide screens: a small panel that closes on Escape or on a click elsewhere */
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { closeMenu(); updateNav(); burger.focus(); } });
+    document.addEventListener("click", function (e) {
+      if (menu.hidden || !wideMenu.matches || menu.contains(e.target) || burger.contains(e.target)) return;
+      closeMenu(); updateNav();
+    });
+    if (wideMenu.addEventListener) wideMenu.addEventListener("change", function () { if (!menu.hidden) document.body.classList.toggle("lock", !wideMenu.matches); });
     if ("IntersectionObserver" in window) {
       var map = {};
       $$("#navLinks a").forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
