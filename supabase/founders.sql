@@ -1,17 +1,18 @@
 -- East Asia Business & Culture Club – register the five founders (run once, after supabase-setup.sql)
 -- 1. Create the five logins first: Authentication → Users → Add user → Create new user (tick "Auto Confirm User").
--- 2. Replace the five e-mail addresses below with the ones you used there (keep the single quotes).
+-- 2. The addresses below are plus-addresses of the club inbox; create the logins with exactly these.
+--    (Use other addresses? Replace them below and keep the single quotes.)
 -- 3. SQL Editor → New query → paste everything → Run. The table at the end must show all five names.
 -- Running it again is harmless: it only updates the entries.
 
 insert into public.members (id, name, email, title, role, departments)
 select u.id, v.name, u.email, v.title, 'founder', v.depts
 from (values
-  ('DANIEL@example.com', 'Daniel',    'Founder · Head of Partnerships', '{partnerships}'::text[]),
-  ('LINZHE@example.com', 'Linzhe Wu', 'Co-Founder',                     '{}'::text[]),
-  ('FLYNN@example.com',  'Flynn',     'Head of Finance',                '{finance}'::text[]),
-  ('ZIHAO@example.com',  'Zihao',     'Head of Events & Marketing',     '{events,marketing}'::text[]),
-  ('AMELIE@example.com', 'Amelie',    'Head of Operations',             '{operations}'::text[])
+  ('eastasiabusinessclub+daniel@gmail.com', 'Daniel',    'Founder · Head of Partnerships', '{partnerships}'::text[]),
+  ('eastasiabusinessclub+linzhe@gmail.com', 'Linzhe Wu', 'Co-Founder',                     '{}'::text[]),
+  ('eastasiabusinessclub+flynn@gmail.com',  'Flynn',     'Head of Finance',                '{finance}'::text[]),
+  ('eastasiabusinessclub+zihao@gmail.com', 'Zihao',     'Head of Events & Marketing',     '{events,marketing}'::text[]),
+  ('eastasiabusinessclub+amelie@gmail.com', 'Amelie',    'Head of Operations',             '{operations}'::text[])
 ) as v (email, name, title, depts)
 join auth.users u on lower(u.email) = lower(trim(v.email))
 on conflict (id) do update
