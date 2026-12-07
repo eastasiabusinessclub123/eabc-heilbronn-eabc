@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Partner-Anschreiben · East Asia Business &amp; Culture Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B&display=swap">
+<style>
+:root {
+  --paper: #f6f1e7; --card: #fffdf8; --ink: #14192b; --muted: #5d6070; --line: #e2d9c8; --soft: #efe8da;
+  --red: #c0281e; --red-2: #a3211a; --ok: #2f6146; --warn: #8a5a00; --mark: #fbe3a6;
+  --r: 12px; --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15.5px/1.55 var(--sans); }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 16px 64px; }
+header.top { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+.kicker { margin: 0 0 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); font-weight: 600; }
+h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+.note { max-width: 440px; margin: 0; font-size: 13.5px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; margin-bottom: 18px; }
+.step-h { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+.num { font: 600 30px/1 "Noto Serif SC", serif; color: var(--red); width: 40px; flex: none; text-align: center; }
+.step-h h2 { margin: 0; font-size: 19px; font-weight: 600; }
+.step-h p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label.f { display: grid; gap: 5px; font-size: 13.5px; font-weight: 500; }
+label.f small { font-weight: 400; color: var(--muted); }
+input[type=text], input[type=email], input[type=url], input[type=number], textarea, select {
+  width: 100%; min-height: 44px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+#body { min-height: 380px; font-size: 14.5px; }
+#csvText { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height: 130px; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(20, 25, 43, .12); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.chip { font: 500 12.5px/1 ui-monospace, Menlo, Consolas, monospace; padding: 7px 9px; border-radius: 7px; background: var(--soft); border: 1px solid var(--line); cursor: pointer; min-height: 32px; color: var(--ink); }
+.chip:hover { border-color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.btn { min-height: 44px; padding: 10px 16px; border-radius: 9px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 600 14.5px/1.2 var(--sans); cursor: pointer;
+  transition: background-color .15s, color .15s, transform .12s, border-color .15s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible, .chip:focus-visible, .co-sel:focus-visible, input[type=checkbox]:focus-visible, summary:focus-visible { outline: 3px solid rgba(192, 40, 30, .45); outline-offset: 2px; }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-2); border-color: var(--red-2); }
+.btn.quiet { border-color: var(--line); background: #fff; }
+.btn.quiet:hover { background: var(--soft); color: var(--ink); border-color: var(--ink); }
+.btn.danger { border-color: var(--line); color: var(--red); background: #fff; }
+.btn.danger:hover, .btn.danger.armed { background: var(--red); color: #fff; border-color: var(--red); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+.msg { font-size: 13.5px; margin: 10px 0 0; }
+.msg.ok { color: var(--ok); } .msg.err { color: var(--red); } .msg.warn { color: var(--warn); }
+.report { margin: 12px 0 0; padding: 12px 14px; border-radius: 9px; background: var(--soft); font-size: 13.5px; }
+.report ul { margin: 6px 0 0; padding-left: 18px; max-height: 180px; overflow: auto; }
+.report b { font-weight: 600; }
+/* step 4 */
+.progress { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 13.5px; color: var(--muted); }
+.bar { flex: 1; height: 8px; border-radius: 8px; background: var(--soft); overflow: hidden; border: 1px solid var(--line); }
+.bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .4s cubic-bezier(.23, 1, .32, 1); }
+.send-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.co-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; max-height: 560px; overflow: auto; background: #fff; }
+.co-list li { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+.co-list li:last-child { border-bottom: 0; }
+.co-list li.on { background: #fbf3e3; box-shadow: inset 3px 0 0 var(--red); }
+.co-chk { display: flex; align-items: center; justify-content: center; width: 48px; flex: none; cursor: pointer; }
+.co-chk input { width: 20px; height: 20px; accent-color: var(--ok); cursor: pointer; }
+.co-sel { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 10px 12px 10px 0; font: inherit; color: inherit; cursor: pointer; min-height: 56px; }
+.co-sel b { display: block; font-weight: 600; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.co-sel span { display: block; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-top: 3px; }
+.st.open { background: var(--soft); color: var(--muted); }
+.st.sent { background: #e2efe6; color: var(--ok); }
+.empty { padding: 18px; color: var(--muted); font-size: 14px; }
+.preview { border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
+.pv-head { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13.5px; display: grid; gap: 4px; background: #fdfaf3; }
+.pv-head div { display: flex; gap: 10px; min-width: 0; }
+.pv-head dt, .pv-k { color: var(--muted); width: 62px; flex: none; }
+.pv-head span:last-child { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.pv-body { padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.6; max-height: 520px; overflow: auto; }
+mark { background: var(--mark); color: var(--ink); border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--red); }
+.via { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.via select { width: auto; min-width: 200px; }
+details.auto { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+details.auto summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 8px; list-style: none; }
+details.auto summary::-webkit-details-marker { display: none; }
+details.auto summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--ink); border-radius: 6px; font-weight: 600; }
+details.auto[open] summary::before { content: "–"; }
+.auto-body { font-size: 14px; color: var(--ink); }
+.auto-body ol { padding-left: 20px; margin: 8px 0 14px; }
+.auto-body li { margin-bottom: 4px; }
+.auto-body code { font: 12.5px/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--soft); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.grid3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+@media (max-width: 860px) {
+  .send-grid { grid-template-columns: 1fr; }
+  .co-list { max-height: 320px; }
+}
+@media (max-width: 600px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .card { padding: 18px 14px; }
+  .num { font-size: 26px; width: 30px; }
+  .row .btn { flex: 1 1 auto; }
+  .via { flex-wrap: wrap; } .via select { min-width: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="kicker">East Asia Business &amp; Culture Club</p>
+      <h1>Partner-Anschreiben</h1>
+    </div>
+    <p class="note" id="privacyNote">Alles bleibt in diesem Browser. Die Seite kennt kein Passwort. Gesendet wird normalerweise von dir selbst in Gmail oder deiner Mail-App. Einen automatischen Versand über ein Passwort gibt es bewusst nicht: Dafür müsste die Seite das Passwort des Kontos kennen. Der optionale Versand unten nutzt stattdessen eine zeitlich begrenzte Freigabe von Google.</p>
+  </header>
+  <p class="msg warn" id="storageWarn" hidden>Dieser Browser erlaubt kein Speichern. Die Seite funktioniert, aber Liste und Status gehen beim Schließen verloren. Exportiere den Status vorher als CSV.</p>
+
+  <!-- 一 -->
+  <section class="card" aria-labelledby="h1s">
+    <div class="step-h"><span class="num" aria-hidden="true">一</span><div><h2 id="h1s">Absender</h2><p>Diese Angaben stehen in Gruß und Signatur.</p></div></div>
+    <div class="grid2">
+      <label class="f">Name<input type="text" id="sName" autocomplete="name"></label>
+      <label class="f">Rolle<input type="text" id="sRole"></label>
+      <label class="f">Absenderadresse<input type="email" id="sEmail" autocomplete="email"></label>
+      <label class="f">Website <small>(optional, leer = Zeile fällt weg)</small><input type="url" id="sWeb"></label>
+    </div>
+  </section>
+
+  <!-- 二 -->
+  <section class="card" aria-labelledby="h2s">
+    <div class="step-h"><span class="num" aria-hidden="true">二</span><div><h2 id="h2s">Anschreiben</h2><p>Platzhalter in geschweiften Klammern werden pro Firma ersetzt.</p></div></div>
+    <label class="f">Betreff<input type="text" id="subject"></label>
+    <label class="f" style="margin-top:14px">Text<textarea id="body" spellcheck="true"></textarea></label>
+    <div class="chips" role="group" aria-label="Platzhalter einfügen" id="chips"></div>
+    <p class="msg warn" id="tplWarn" hidden></p>
+    <div class="row"><button type="button" class="btn quiet" id="resetTpl">Auf Vorlage zurücksetzen</button></div>
+  </section>
+
+  <!-- 三 -->
+  <section class="card" aria-labelledby="h3s">
+    <div class="step-h"><span class="num" aria-hidden="true">三</span><div><h2 id="h3s">Firmenliste</h2><p>Spalten: firma, email, anrede, titel, vorname, nachname, persoenlich. Trennzeichen ; oder , — Excel-Dateien werden erkannt.</p></div></div>
+    <div class="row" style="margin-top:0">
+      <label class="btn primary" for="csvFile">CSV-Datei wählen</label>
+      <input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain" class="sr">
+      <button type="button" class="btn quiet" id="exampleBtn">Beispiel laden</button>
+      <button type="button" class="btn quiet" id="templateBtn">Leere Vorlage herunterladen</button>
+    </div>
+    <label class="f" style="margin-top:14px">… oder hier hineinkopieren<textarea id="csvText" spellcheck="false" placeholder="firma;email;anrede;titel;vorname;nachname;persoenlich"></textarea></label>
+    <div class="row"><button type="button" class="btn" id="importBtn">Übernehmen</button><span class="msg" style="margin:0;color:var(--muted)">Neue Firmen werden angehängt. Adressen, die schon in der Liste stehen, werden übersprungen.</span></div>
+    <div id="importReport" aria-live="polite"></div>
+  </section>
+
+  <!-- 四 -->
+  <section class="card" aria-labelledby="h4s">
+    <div class="step-h"><span class="num" aria-hidden="true">四</span><div><h2 id="h4s">Prüfen und senden</h2><p>Jede Mail einzeln prüfen und öffnen. Beim Öffnen wird die Firma als gesendet markiert.</p></div></div>
+    <div class="progress"><div class="bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" id="bar"><i id="barFill"></i></div><span id="barTxt">0 / 0 gesendet</span></div>
+    <div class="send-grid">
+      <div>
+        <ul class="co-list" id="coList" aria-label="Firmen"></ul>
+      </div>
+      <div>
+        <div class="preview" aria-live="polite">
+          <dl class="pv-head" id="pvHead" style="margin:0"></dl>
+          <div class="pv-body" id="pvBody"></div>
+        </div>
+        <p class="msg err" id="pvWarn" hidden></p>
+        <div class="row">
+          <button type="button" class="btn primary" id="openBtn">In Gmail öffnen</button>
+          <button type="button" class="btn" id="nextBtn">Nächste offene Firma öffnen</button>
+          <button type="button" class="btn quiet" id="copyBtn">Text kopieren</button>
+        </div>
+        <div class="row">
+          <label class="via">Öffnen mit
+            <select id="via"><option value="gmail">Gmail im Browser</option><option value="mailto">Mail-App (mailto)</option></select>
+          </label>
+        </div>
+        <p class="msg" id="actMsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn quiet" id="exportBtn">Status als CSV exportieren</button>
+      <button type="button" class="btn danger" id="clearBtn">Liste löschen</button>
+    </div>
+
+    <details class="auto" id="autoBox">
+      <summary>Automatisch senden (optional)</summary>
+      <div class="auto-body">
+        <p>Die Seite schickt die offenen Mails nacheinander selbst über Gmail – mit Pause dazwischen und einer Obergrenze pro Durchgang. Dafür erteilst du Google eine Freigabe, die nur das Senden erlaubt und nach einer Stunde abläuft. Dein Passwort sieht die Seite nie, und die Freigabe wird nicht gespeichert.</p>
+        <p id="autoNeedsHttps" class="msg warn" hidden>Das geht nur, wenn die Seite über eine Web-Adresse (https://…) geöffnet ist, z. B. auf eurer Website – nicht als Datei vom Computer.</p>
+        <p><b>Einmalige Einrichtung (ca. 10 Minuten, mit dem Club-Konto):</b></p>
+        <ol>
+          <li>Auf <code>console.cloud.google.com</code> ein Projekt anlegen und unter „APIs &amp; Dienste“ die <b>Gmail API</b> aktivieren.</li>
+          <li>„OAuth-Zustimmungsbildschirm“: Typ <b>Extern</b>, im Testmodus lassen, bei „Testnutzer“ die Absenderadresse eintragen.</li>
+          <li>„Anmeldedaten“ → „OAuth-Client-ID“ → <b>Webanwendung</b>. Bei „Autorisierte JavaScript-Quellen“ <code id="oOrigin"></code> und bei „Autorisierte Weiterleitungs-URIs“ <code id="oRedirect"></code> eintragen.</li>
+          <li>Die angezeigte Client-ID hier einfügen. Google zeigt beim Verbinden „App nicht überprüft“ – das ist im Testmodus normal: „Weiter“.</li>
+        </ol>
+        <div class="grid3">
+          <label class="f">Client-ID<input type="text" id="aClient" placeholder="….apps.googleusercontent.com" spellcheck="false"></label>
+          <label class="f">Pause (Sekunden)<input type="number" id="aDelay" min="20" max="600" step="5"></label>
+          <label class="f">Höchstens pro Durchgang<input type="number" id="aMax" min="1" max="50" step="1"></label>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="aConnect">Mit Google verbinden</button>
+          <button type="button" class="btn primary" id="aStart" disabled>Offene Firmen automatisch senden</button>
+          <button type="button" class="btn danger" id="aStop" hidden>Stopp</button>
+        </div>
+        <p class="msg" id="aMsg" aria-live="polite"></p>
+      </div>
+    </details>
+  </section>
+
+  <footer>Kein Ersatz für Rechtsberatung: Unaufgeforderte Werbe-E-Mails sind in Deutschland auch an Firmen grundsätzlich unzulässig (§ 7 UWG). Schreibe jede Firma einzeln und ehrlich an, respektiere Abmeldungen und schreibe niemanden zweimal an.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "eabcc-outreach-v1";
+  var FIELDS = ["firma", "email", "anrede", "titel", "vorname", "nachname", "persoenlich"];
+  var KNOWN = ["firma", "anrede_zeile", "persoenlich", "absender_name", "absender_rolle", "absender_email", "website"];
+  var SUBJECT = "Kurze Anfrage: Studierende des TUM Campus Heilbronn und {firma}";
+  var BODY = [
+    "{anrede_zeile}",
+    "",
+    "mein Name ist {absender_name}, ich bin {absender_rolle} beim East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.",
+    "",
+    "{persoenlich}",
+    "",
+    "Was wir {firma} anbieten können:",
+    "– einen Vortragsslot von 20 bis 30 Minuten vor interessierten Studierenden",
+    "– einen Firmenbesuch mit einer kleinen Gruppe",
+    "– Kontakt zu mehrsprachigen Talenten, etwa für Praktika oder Abschlussarbeiten",
+    "",
+    "Wir fragen nicht nach Sponsoring. Uns geht es um ein 15-minütiges Gespräch, in dem wir gemeinsam herausfinden, ob eine Zusammenarbeit für Sie sinnvoll ist. Hätten Sie in den nächsten Wochen kurz Zeit?",
+    "",
+    "Mit freundlichen Grüßen",
+    "{absender_name}",
+    "{absender_rolle}",
+    "East Asia Business & Culture Club · TUM Campus Heilbronn",
+    "{absender_email}",
+    "{website}",
+    "",
+    "Falls Sie keine weiteren Nachrichten von uns wünschen, antworten Sie kurz mit „Abmelden“. Wir schreiben Ihnen dann nicht mehr."
+  ].join("\n");
+  var DEFAULT_PERSONAL = "Da {firma} in der Region tätig ist, könnte ein Austausch mit unseren Studierenden für beide Seiten interessant sein.";
+  var EXAMPLE = [
+    "firma;email;anrede;titel;vorname;nachname;persoenlich",
+    "Muster Logistik GmbH;l.wagner@muster-logistik.example;Frau;Dr.;Lena;Wagner;Uns hat beeindruckt, wie {firma} den Standort Heilbronn mit Partnern in Shanghai verbindet.",
+    "Beispiel Maschinenbau AG;kontakt@beispiel-maschinenbau.example;Herr;;Jonas;Keller;",
+    "Neckar Software;info@neckar-software.example;;;Mia;Hoffmann;\"Ihr Team arbeitet mit Kunden in Asien; genau dafür interessieren sich unsere Studierenden.\"",
+    "Weinberg Handel KG;post@weinberg-handel.example;;;;;"
+  ].join("\n");
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  /* ------------------------------------------------------------ state */
+  var DEF = {
+    sender: { name: "Daniel", role: "Founder · Head of Partnerships", email: "eastasiabusinessclub@gmail.com", website: "https://eastasiabusinessclub123.github.io/eabc-heilbronn-eabc/" },
+    subject: SUBJECT, body: BODY, rows: [], sel: null, via: "gmail", auto: { clientId: "", delay: 45, max: 20 }
+  };
+  var storageOk = true, S = clone(DEF);
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      S = Object.assign(clone(DEF), o);
+      S.sender = Object.assign(clone(DEF.sender), o.sender || {});
+      S.auto = Object.assign(clone(DEF.auto), o.auto || {});
+      if (!Array.isArray(S.rows)) S.rows = [];
+    }
+  } catch (e) { storageOk = false; }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOk = false; }
+    $("storageWarn").hidden = storageOk;
+  }
+
+  /* ------------------------------------------------------- personalise */
+  function anredeOf(a) {
+    a = String(a || "").trim().toLowerCase().replace(/\.$/, "");
+    if (/^(frau|fr|ms|mrs)$/.test(a)) return "Frau";
+    if (/^(herr|hr|mr)$/.test(a)) return "Herr";
+    return "";
+  }
+  function greeting(r) {
+    var n = (r.nachname || "").trim(), t = (r.titel || "").trim(), v = (r.vorname || "").trim(), a = anredeOf(r.anrede);
+    if (n && a === "Frau") return "Sehr geehrte Frau " + (t ? t + " " : "") + n + ",";
+    if (n && a === "Herr") return "Sehr geehrter Herr " + (t ? t + " " : "") + n + ",";
+    if (n) return "Guten Tag " + [t, v, n].filter(Boolean).join(" ") + ",";
+    return "Sehr geehrte Damen und Herren,";
+  }
+  function fill(tpl, v) { return String(tpl).replace(/\{([A-Za-z_äöüÄÖÜß]+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(v, k) ? v[k] : m; }); }
+  function varsFor(r) {
+    var firma = (r.firma || "").trim();
+    var p = (r.persoenlich || "").trim() || DEFAULT_PERSONAL;
+    return {
+      firma: firma, anrede_zeile: greeting(r), persoenlich: fill(p, { firma: firma }),
+      absender_name: S.sender.name.trim(), absender_rolle: S.sender.role.trim(), absender_email: S.sender.email.trim(), website: S.sender.website.trim()
+    };
+  }
+  function render(r) {
+    var v = varsFor(r), out = [];
+    String(S.body).replace(/\r\n?/g, "\n").split("\n").forEach(function (line) {
+      var res = fill(line, v).replace(/[ \t]+$/, "");
+      if (/\{[^{}\s]+\}/.test(line) && !res.trim()) return; /* a line that only held an empty value */
+      out.push(res);
+    });
+    var body = out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    var subject = fill(S.subject, v).replace(/[\r\n]+/g, " ").trim();
+    return { to: r.email, subject: subject, body: body };
+  }
+  function unknownIn(text) {
+    var m = String(text).match(/\{[^{}\s]+\}/g) || [];
+    return m.filter(function (x, i) { return m.indexOf(x) === i; });
+  }
+  function marked(text) { return esc(text).replace(/\{[^{}\s]+\}/g, function (m) { return "<mark>" + m + "</mark>"; }); }
+
+  /* --------------------------------------------------------------- CSV */
+  function detectDelim(text) {
+    var semi = 0, comma = 0, q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (c === "\"") q = !q;
+      else if (!q && (c === "\n" || c === "\r")) break;
+      else if (!q && c === ";") semi++;
+      else if (!q && c === ",") comma++;
+    }
+    return semi >= comma && semi > 0 ? ";" : ",";
+  }
+  function parseCSV(text, d) {
+    var rows = [], row = [], f = "", q = false, line = 1, start = 1, i = 0;
+    for (; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === "\"") { if (text[i + 1] === "\"") { f += "\""; i++; } else q = false; }
+        else { if (c === "\n") line++; f += c; }
+      } else if (c === "\"") q = true;
+      else if (c === d) { row.push(f); f = ""; }
+      else if (c === "\r") { /* handled with \n */ }
+      else if (c === "\n") { row.push(f); rows.push({ cells: row, line: start }); row = []; f = ""; line++; start = line; }
+      else f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); rows.push({ cells: row, line: start }); }
+    return rows;
+  }
+  var ALIAS = { "e-mail": "email", "mail": "email", "emailadresse": "email", "e-mail-adresse": "email", "unternehmen": "firma", "company": "firma", "title": "titel", "firstname": "vorname", "lastname": "nachname", "persönlich": "persoenlich", "salutation": "anrede" };
+  function validEmail(e) { return /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/.test(e); }
+  function importCSV(text) {
+    text = String(text || "").replace(/^﻿/, "");
+    if (!text.trim()) return { err: "Die Liste ist leer." };
+    var rows = parseCSV(text, detectDelim(text));
+    var head = rows.shift().cells.map(function (h) { h = h.trim().toLowerCase(); return ALIAS[h] || h; });
+    var idx = {}; FIELDS.forEach(function (k) { idx[k] = head.indexOf(k); });
+    if (idx.firma < 0 || idx.email < 0) return { err: "Die erste Zeile braucht mindestens die Spalten „firma“ und „email“ (gefunden: " + head.join(", ") + ")." };
+    var have = {}; S.rows.forEach(function (r) { have[r.email.toLowerCase()] = true; });
+    var seen = {}, added = 0, skipped = [];
+    rows.forEach(function (rw) {
+      if (!rw.cells.some(function (c) { return c.trim(); })) return;
+      var r = {}; FIELDS.forEach(function (k) { r[k] = idx[k] >= 0 ? (rw.cells[idx[k]] || "").trim() : ""; });
+      r.email = r.email.replace(/^mailto:/i, "");
+      var key = r.email.toLowerCase();
+      if (!r.firma) return skipped.push("Zeile " + rw.line + ": Firma fehlt" + (r.email ? " (" + r.email + ")" : ""));
+      if (!validEmail(r.email)) return skipped.push("Zeile " + rw.line + ": E-Mail ungültig" + (r.email ? " („" + r.email + "“)" : " (leer)") + " – " + r.firma);
+      if (seen[key]) return skipped.push("Zeile " + rw.line + ": doppelt, schon in Zeile " + seen[key] + " (" + r.email + ")");
+      if (have[key]) return skipped.push("Zeile " + rw.line + ": steht schon in der Liste (" + r.email + ")");
+      seen[key] = rw.line;
+      r.id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      r.status = "open"; r.sentAt = ""; r.via = "";
+      S.rows.push(r); added++;
+    });
+    if (!S.sel && S.rows.length) S.sel = S.rows[0].id;
+    save();
+    return { added: added, skipped: skipped };
+  }
+  function decodeFile(buf) {
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+    catch (e) { return new TextDecoder("windows-1252").decode(buf); }
+  }
+  function csvCell(v) { v = String(v == null ? "" : v); return /[";\n\r]/.test(v) ? "\"" + v.replace(/"/g, "\"\"") + "\"" : v; }
+  function download(name, text) {
+    var blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) + ", " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  /* --------------------------------------------------------------- UI */
+  function bindField(id, get, set) { var el = $(id); el.value = get(); el.addEventListener("input", function () { set(el.value); save(); refresh(); }); }
+  bindField("sName", function () { return S.sender.name; }, function (v) { S.sender.name = v; });
+  bindField("sRole", function () { return S.sender.role; }, function (v) { S.sender.role = v; });
+  bindField("sEmail", function () { return S.sender.email; }, function (v) { S.sender.email = v.trim(); });
+  bindField("sWeb", function () { return S.sender.website; }, function (v) { S.sender.website = v; });
+  bindField("subject", function () { return S.subject; }, function (v) { S.subject = v; });
+  bindField("body", function () { return S.body; }, function (v) { S.body = v; });
+
+  $("chips").innerHTML = KNOWN.map(function (k) { return "<button type='button' class='chip' data-k='" + k + "' title='An der Cursorposition einfügen'>{" + k + "}</button>"; }).join("");
+  var lastField = $("body");
+  $("subject").addEventListener("focus", function () { lastField = $("subject"); });
+  $("body").addEventListener("focus", function () { lastField = $("body"); });
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var el = lastField, t = "{" + b.getAttribute("data-k") + "}", s = el.selectionStart == null ? el.value.length : el.selectionStart, en = el.selectionEnd == null ? s : el.selectionEnd;
+    el.value = el.value.slice(0, s) + t + el.value.slice(en); el.focus(); el.setSelectionRange(s + t.length, s + t.length);
+    el.dispatchEvent(new Event("input"));
+  });
+
+  /* two-step confirm for destructive buttons (works without confirm dialogs) */
+  function armed(btn, label, run) {
+    var orig = btn.textContent;
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("armed")) { clearTimeout(btn._t); btn.classList.remove("armed"); btn.textContent = orig; run(); return; }
+      btn.classList.add("armed"); btn.textContent = label;
+      btn._t = setTimeout(function () { btn.classList.remove("armed"); btn.textContent = orig; }, 4000);
+    });
+  }
+  armed($("resetTpl"), "Wirklich zurücksetzen? Nochmal klicken", function () {
+    S.subject = SUBJECT; S.body = BODY; $("subject").value = S.subject; $("body").value = S.body; save(); refresh();
+  });
+  armed($("clearBtn"), "Wirklich alle Firmen löschen? Nochmal klicken", function () {
+    S.rows = []; S.sel = null; save(); refresh(); say("actMsg", "Liste gelöscht.", "ok");
+  });
+
+  function showReport(res) {
+    var el = $("importReport");
+    if (res.err) { el.innerHTML = "<p class='msg err'>" + esc(res.err) + "</p>"; return; }
+    var h = "<div class='report'><b>" + res.added + (res.added === 1 ? " Firma" : " Firmen") + " übernommen</b>";
+    if (res.skipped.length) h += ", <b>" + res.skipped.length + " übersprungen:</b><ul>" + res.skipped.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
+    el.innerHTML = h + "</div>";
+  }
+  $("importBtn").addEventListener("click", function () {
+    var res = importCSV($("csvText").value); showReport(res);
+    if (!res.err && res.added) $("csvText").value = "";
+    refresh();
+  });
+  $("csvFile").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var input = this;
+    f.arrayBuffer().then(function (buf) { showReport(importCSV(decodeFile(buf))); refresh(); input.value = ""; },
+      function () { showReport({ err: "Die Datei konnte nicht gelesen werden." }); });
+  });
+  $("exampleBtn").addEventListener("click", function () {
+    $("csvText").value = EXAMPLE; $("csvText").focus();
+    $("importReport").innerHTML = "<p class='msg'>Beispiel eingefügt (nur erfundene .example-Adressen). Mit „Übernehmen“ in die Liste holen.</p>";
+  });
+  $("templateBtn").addEventListener("click", function () { download("firmenliste-vorlage.csv", FIELDS.join(";") + "\r\n"); });
+  $("exportBtn").addEventListener("click", function () {
+    var head = FIELDS.concat(["status", "gesendet_am", "weg"]);
+    var lines = [head.join(";")].concat(S.rows.map(function (r) {
+      return FIELDS.map(function (k) { return csvCell(r[k]); }).concat([r.status === "sent" ? "gesendet" : "offen", csvCell(r.sentAt ? fmtDate(r.sentAt) : ""), r.via || ""]).join(";");
+    }));
+    download("partner-status-" + new Date().toISOString().slice(0, 10) + ".csv", lines.join("\r\n") + "\r\n");
+  });
+
+  function byId(id) { for (var i = 0; i < S.rows.length; i++) if (S.rows[i].id === id) return S.rows[i]; return null; }
+  function current() { return byId(S.sel) || S.rows[0] || null; }
+  function say(id, text, kind) { var el = $(id); el.textContent = text; el.className = "msg" + (kind ? " " + kind : ""); }
+
+  function refresh() {
+    /* template check */
+    var unk = unknownIn(S.subject + "\n" + S.body).filter(function (x) { return KNOWN.indexOf(x.slice(1, -1)) < 0; });
+    $("tplWarn").hidden = !unk.length;
+    if (unk.length) $("tplWarn").textContent = "Unbekannte Platzhalter: " + unk.join(", ") + " – sie würden so in der Mail stehen.";
+    /* progress */
+    var sent = S.rows.filter(function (r) { return r.status === "sent"; }).length, total = S.rows.length;
+    $("barFill").style.width = total ? (sent / total * 100) + "%" : "0";
+    $("bar").setAttribute("aria-valuemax", String(total)); $("bar").setAttribute("aria-valuenow", String(sent));
+    $("barTxt").textContent = sent + " / " + total + " gesendet · " + (total - sent) + " offen";
+    /* list */
+    var cur = current();
+    $("coList").innerHTML = total ? S.rows.map(function (r) {
+      var on = cur && r.id === cur.id, sentR = r.status === "sent";
+      return "<li class='" + (on ? "on" : "") + "'><label class='co-chk'><input type='checkbox' data-id='" + esc(r.id) + "'" + (sentR ? " checked" : "") + " aria-label='" + esc(r.firma) + " als gesendet markieren'></label>" +
+        "<button type='button' class='co-sel' data-id='" + esc(r.id) + "' aria-current='" + (on ? "true" : "false") + "'><b>" + esc(r.firma) + "</b><span>" + esc(r.email) + "</span>" +
+        "<span class='st " + (sentR ? "sent'>gesendet " + esc(fmtDate(r.sentAt)) : "open'>offen") + "</span></button></li>";
+    }).join("") : "<li class='empty'>Noch keine Firmen. Lade in Schritt 三 eine Liste.</li>";
+    /* preview */
+    var dis = !cur;
+    ["openBtn", "nextBtn", "copyBtn", "exportBtn"].forEach(function (id) { $(id).disabled = dis; });
+    $("openBtn").textContent = S.via === "mailto" ? "In Mail-App öffnen" : "In Gmail öffnen";
+    $("via").value = S.via;
+    if (!cur) { $("pvHead").innerHTML = ""; $("pvBody").innerHTML = "<span style='color:var(--muted)'>Hier erscheint die fertige Mail.</span>"; $("pvWarn").hidden = true; return; }
+    var m = render(cur);
+    $("pvHead").innerHTML = "<div><span class='pv-k'>An</span><span>" + esc(m.to) + "</span></div><div><span class='pv-k'>Betreff</span><span>" + marked(m.subject) + "</span></div>" +
+      "<div><span class='pv-k'>Von</span><span>" + esc(S.sender.email) + "</span></div>";
+    $("pvBody").innerHTML = marked(m.body);
+    var u = unknownIn(m.subject + "\n" + m.body);
+    $("pvWarn").hidden = !u.length;
+    if (u.length) $("pvWarn").textContent = "Markierte Platzhalter sind unbekannt: " + u.join(", ") + ". Bitte im Text korrigieren, dann lässt sich die Mail öffnen.";
+  }
+
+  $("coList").addEventListener("click", function (e) {
+    var b = e.target.closest(".co-sel"); if (!b) return;
+    S.sel = b.getAttribute("data-id"); save(); refresh(); say("actMsg", "");
+    var again = document.querySelector(".co-sel[data-id='" + CSS.escape(S.sel) + "']"); if (again) again.focus();
+  });
+  $("coList").addEventListener("change", function (e) {
+    var c = e.target; if (c.type !== "checkbox") return;
+    var r = byId(c.getAttribute("data-id")); if (!r) return;
+    r.status = c.checked ? "sent" : "open"; r.sentAt = c.checked ? new Date().toISOString() : ""; r.via = c.checked ? "manuell" : "";
+    save(); refresh();
+    var again = document.querySelector(".co-chk input[data-id='" + CSS.escape(r.id) + "']"); if (again) again.focus();
+  });
+  $("via").addEventListener("change", function () { S.via = this.value; save(); refresh(); });
+
+  function composeUrl(m) {
+    if (S.via === "mailto") {
+      return "mailto:" + encodeURIComponent(m.to) + "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body.replace(/\n/g, "\r\n"));
+    }
+    return "https://mail.google.com/mail/?authuser=" + encodeURIComponent(S.sender.email) + "&view=cm&fs=1&to=" + encodeURIComponent(m.to) +
+      "&su=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
+  }
+  function openRow(r) {
+    if (!r) return false;
+    var m = render(r), u = unknownIn(m.subject + "\n" + m.body);
+    if (u.length) { S.sel = r.id; save(); refresh(); say("actMsg", "Nicht geöffnet: unbekannte Platzhalter " + u.join(", ") + ".", "err"); return false; }
+    if (!validEmail(S.sender.email)) { say("actMsg", "Bitte in Schritt 一 eine gültige Absenderadresse eintragen.", "err"); return false; }
+    var url = composeUrl(m);
+    if (S.via === "mailto") location.href = url;
+    else window.open(url, "_blank", "noopener");
+    r.status = "sent"; r.sentAt = new Date().toISOString(); r.via = S.via === "mailto" ? "mail-app" : "gmail";
+    S.sel = r.id; save(); refresh();
+    say("actMsg", "Geöffnet und als gesendet markiert: " + r.firma + ". Falls du die Mail doch nicht abschickst, nimm den Haken links wieder raus.", "ok");
+    return true;
+  }
+  $("openBtn").addEventListener("click", function () { openRow(current()); });
+  $("nextBtn").addEventListener("click", function () {
+    var cur = current(), i = cur ? S.rows.indexOf(cur) : -1, n = S.rows.length, next = null;
+    for (var k = 1; k <= n; k++) { var r = S.rows[(i + k) % n]; if (r.status !== "sent") { next = r; break; } }
+    if (!next) { say("actMsg", "Alle Firmen sind als gesendet markiert.", "ok"); return; }
+    openRow(next);
+  });
+  $("copyBtn").addEventListener("click", function () {
+    var cur = current(); if (!cur) return;
+    var text = render(cur).body;
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove();
+      say("actMsg", ok ? "Text kopiert." : "Kopieren nicht erlaubt – bitte den Text in der Vorschau markieren und kopieren.", ok ? "ok" : "err");
+    }
+    try { navigator.clipboard.writeText(text).then(function () { say("actMsg", "Text kopiert.", "ok"); }, fallback); } catch (e) { fallback(); }
+  });
+
+  /* ---------------------------------------- optional: send via Gmail API */
+  var token = null, tokenExp = 0, running = false, stopFlag = false;
+  var REDIRECT = location.origin + location.pathname;
+  var httpsOk = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  $("oOrigin").textContent = httpsOk ? location.origin : "https://…";
+  $("oRedirect").textContent = httpsOk ? REDIRECT : "https://…/partner-outreach.html";
+  $("autoNeedsHttps").hidden = httpsOk;
+  ["aConnect"].forEach(function (id) { $(id).disabled = !httpsOk; });
+  $("aClient").value = S.auto.clientId; $("aDelay").value = S.auto.delay; $("aMax").value = S.auto.max;
+  $("aClient").addEventListener("input", function () { S.auto.clientId = this.value.trim(); save(); });
+  $("aDelay").addEventListener("change", function () { S.auto.delay = Math.min(600, Math.max(20, parseInt(this.value, 10) || 45)); this.value = S.auto.delay; save(); });
+  $("aMax").addEventListener("change", function () { S.auto.max = Math.min(50, Math.max(1, parseInt(this.value, 10) || 20)); this.value = S.auto.max; save(); });
+  function haveToken() { return token && Date.now() < tokenExp - 60000; }
+  function autoState() {
+    var open = S.rows.filter(function (r) { return r.status !== "sent"; }).length;
+    $("aStart").disabled = running || !haveToken() || !open;
+    $("aStart").textContent = "Offene Firmen automatisch senden (" + Math.min(open, S.auto.max) + ")";
+    $("aConnect").textContent = haveToken() ? "Verbunden – neu verbinden" : "Mit Google verbinden";
+  }
+
+  /* coming back from Google: the token is in the address after # */
+  (function readReturn() {
+    var h = location.hash.slice(1); if (!/access_token=|error=/.test(h)) return;
+    var p = new URLSearchParams(h), want = null;
+    try { want = sessionStorage.getItem("eabcc-oauth-state"); sessionStorage.removeItem("eabcc-oauth-state"); } catch (e) {}
+    history.replaceState(null, "", location.pathname + location.search);
+    $("autoBox").open = true;
+    if (p.get("error")) { say("aMsg", "Google hat die Freigabe nicht erteilt (" + p.get("error") + ").", "err"); return; }
+    if (!want || p.get("state") !== want) { say("aMsg", "Die Rückmeldung von Google passte nicht zu dieser Seite und wurde verworfen. Bitte neu verbinden.", "err"); return; }
+    if (!/gmail\.send/.test(p.get("scope") || "")) { say("aMsg", "Die Freigabe zum Senden fehlt. Bitte beim Verbinden das Häkchen für Gmail setzen.", "err"); return; }
+    token = p.get("access_token"); tokenExp = Date.now() + (parseInt(p.get("expires_in"), 10) || 3600) * 1000;
+    say("aMsg", "Verbunden. Die Freigabe gilt etwa eine Stunde und nur für das Senden.", "ok");
+  })();
+
+  $("aConnect").addEventListener("click", function () {
+    if (!S.auto.clientId || !/\.apps\.googleusercontent\.com$/.test(S.auto.clientId)) { say("aMsg", "Bitte zuerst die Client-ID eintragen (endet auf .apps.googleusercontent.com).", "err"); return; }
+    if (!validEmail(S.sender.email)) { say("aMsg", "Bitte in Schritt 一 die Absenderadresse eintragen.", "err"); return; }
+    var st = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    try { sessionStorage.setItem("eabcc-oauth-state", st); } catch (e) { say("aMsg", "Dieser Browser erlaubt kein Zwischenspeichern; die Verbindung ist so nicht sicher möglich.", "err"); return; }
+    location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
+      client_id: S.auto.clientId, redirect_uri: REDIRECT, response_type: "token", scope: "https://www.googleapis.com/auth/gmail.send",
+      include_granted_scopes: "false", login_hint: S.sender.email, prompt: "consent", state: st
+    }).toString();
+  });
+
+  function b64utf8(s) {
+    var bytes = new TextEncoder().encode(s), bin = "";
+    for (var i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(bin);
+  }
+  function hdr(s) { return "=?UTF-8?B?" + b64utf8(String(s).replace(/[\r\n]+/g, " ")) + "?="; }
+  function rawMessage(m) {
+    var from = S.sender.email.replace(/[\r\n<>]/g, "");
+    var body = b64utf8(m.body.replace(/\n/g, "\r\n")).replace(/.{1,76}/g, "$&\r\n");
+    var mime = [
+      "From: " + hdr(S.sender.name) + " <" + from + ">",
+      "To: " + m.to.replace(/[\r\n<>]/g, ""),
+      "Subject: " + hdr(m.subject),
+      "MIME-Version: 1.0",
+      "Content-Type: text/plain; charset=UTF-8",
+      "Content-Transfer-Encoding: base64",
+      "List-Unsubscribe: <mailto:" + from + "?subject=Abmelden>",
+      "", body
+    ].join("\r\n");
+    return b64utf8(mime).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function sendOne(m) {
+    return fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+      method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ raw: rawMessage(m) })
+    }).then(function (res) {
+      if (res.ok) return true;
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        var e = new Error((j.error && j.error.message) || ("HTTP " + res.status)); e.status = res.status; throw e;
+      });
+    });
+  }
+  function wait(sec) {
+    return new Promise(function (resolve) {
+      var left = sec;
+      (function tick() {
+        if (stopFlag) return resolve();
+        if (left <= 0) return resolve();
+        say("aMsg", "Nächste Mail in " + left + " s …", "");
+        left--; setTimeout(tick, 1000);
+      })();
+    });
+  }
+  armed($("aStart"), "Wirklich senden? Nochmal klicken", function () { runAuto(); });
+  $("aStop").addEventListener("click", function () { stopFlag = true; say("aMsg", "Wird nach der aktuellen Mail gestoppt …", "warn"); });
+  function runAuto() {
+    if (!haveToken()) { say("aMsg", "Die Freigabe ist abgelaufen. Bitte neu verbinden.", "err"); autoState(); return; }
+    var unk = unknownIn(S.subject + "\n" + S.body).filter(function (x) { return KNOWN.indexOf(x.slice(1, -1)) < 0; });
+    if (unk.length) { say("aMsg", "Erst die unbekannten Platzhalter im Text korrigieren: " + unk.join(", "), "err"); return; }
+    var queue = S.rows.filter(function (r) { return r.status !== "sent"; }).slice(0, S.auto.max);
+    if (!queue.length) return;
+    running = true; stopFlag = false; $("aStop").hidden = false; autoState();
+    var done = 0, i = 0;
+    (function next() {
+      if (stopFlag || i >= queue.length) return finish();
+      if (!haveToken()) { say("aMsg", "Die Freigabe ist abgelaufen. " + done + " gesendet. Bitte neu verbinden und fortsetzen.", "warn"); return finish(true); }
+      var r = queue[i++], m = render(r);
+      if (unknownIn(m.subject + "\n" + m.body).length) { say("aMsg", "Übersprungen (unbekannter Platzhalter): " + r.firma, "warn"); return next(); }
+      say("aMsg", "Sende an " + r.firma + " …", "");
+      sendOne(m).then(function () {
+        r.status = "sent"; r.sentAt = new Date().toISOString(); r.via = "automatisch"; S.sel = r.id; done++; save(); refresh(); autoState();
+        if (i >= queue.length || stopFlag) return finish();
+        var d = Math.round(S.auto.delay * (0.85 + Math.random() * 0.3));
+        wait(d).then(next);
+      }, function (e) {
+        say("aMsg", "Abgebrochen bei " + r.firma + ": " + (e.status === 401 ? "Freigabe abgelaufen, bitte neu verbinden." : e.message) + " – " + done + " gesendet.", "err");
+        if (e.status === 401) token = null;
+        finish(true);
+      });
+    })();
+    function finish(silent) {
+      running = false; $("aStop").hidden = true; autoState();
+      if (!silent) say("aMsg", done + (done === 1 ? " Mail" : " Mails") + " gesendet." + (stopFlag ? " Gestoppt." : ""), "ok");
+    }
+  }
+
+  var _refresh = refresh;
+  refresh = function () { _refresh(); autoState(); };
+  if (!storageOk) $("storageWarn").hidden = false;
+  refresh();
+})();
+</script>
+</body>
+</html>
