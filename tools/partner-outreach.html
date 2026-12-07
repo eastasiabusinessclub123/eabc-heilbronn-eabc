@@ -229,13 +229,37 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   var KEY = "eabcc-outreach-v1";
   var FIELDS = ["firma", "email", "anrede", "titel", "vorname", "nachname", "persoenlich"];
   var KNOWN = ["firma", "anrede_zeile", "persoenlich", "absender_name", "absender_rolle", "absender_email", "website"];
-  var SUBJECT = "Kurze Anfrage: Studierende des TUM Campus Heilbronn und {firma}";
-  var INTRO = "mein Name ist {absender_name}, ich bin {absender_rolle} beim East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.";
-  var TEAM_INTRO = "ich schreibe Ihnen im Namen des Partnerschaftsteams des East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.";
+  var SUBJECT = "Unverbindliche Anfrage: Austausch mit Studierenden des TUM Campus Heilbronn";
+  var INTRO = "mein Name ist {absender_name}, ich bin {absender_rolle} beim East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir möchten Studierende mit China und Ostasien in Kontakt bringen – kulturell und beruflich.";
+  var SIGNATURE = [
+    "{absender_name}",
+    "{absender_rolle}",
+    "East Asia Business & Culture Club · TUM Campus Heilbronn",
+    "{absender_email}",
+    "{website}",
+    "",
+    "Falls Sie keine weiteren Nachrichten von uns wünschen, antworten Sie kurz mit „Abmelden“. Wir schreiben Ihnen dann nicht mehr."
+  ];
   var BODY = [
     "{anrede_zeile}",
     "",
     INTRO,
+    "",
+    "{persoenlich}",
+    "",
+    "Ich wollte ganz unverbindlich fragen, ob bei {firma} grundsätzlich Interesse an einem Austausch mit unseren Studierenden besteht, zum Beispiel in Form eines kurzen Vortrags oder eines Gesprächs. Wie das genau aussehen könnte, würden wir gern gemeinsam mit Ihnen überlegen.",
+    "",
+    "Über eine kurze Rückmeldung würde ich mich sehr freuen, auch wenn es gerade nicht passt.",
+    "",
+    "Viele Grüße"
+  ].concat(SIGNATURE).join("\n");
+  var DEFAULT_PERSONAL = "Da {firma} in unserer Region tätig ist, sind Sie uns dabei direkt eingefallen.";
+  /* frühere Standardvorlagen: wer sie unverändert gespeichert hat, bekommt automatisch die neue */
+  var OLD_SUBJECT = "Kurze Anfrage: Studierende des TUM Campus Heilbronn und {firma}";
+  var OLD_BODY = [
+    "{anrede_zeile}",
+    "",
+    "mein Name ist {absender_name}, ich bin {absender_rolle} beim East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.",
     "",
     "{persoenlich}",
     "",
@@ -246,16 +270,10 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
     "",
     "Wir fragen nicht nach Sponsoring. Uns geht es um ein 15-minütiges Gespräch, in dem wir gemeinsam herausfinden, ob eine Zusammenarbeit für Sie sinnvoll ist. Hätten Sie in den nächsten Wochen kurz Zeit?",
     "",
-    "Mit freundlichen Grüßen",
-    "{absender_name}",
-    "{absender_rolle}",
-    "East Asia Business & Culture Club · TUM Campus Heilbronn",
-    "{absender_email}",
-    "{website}",
-    "",
-    "Falls Sie keine weiteren Nachrichten von uns wünschen, antworten Sie kurz mit „Abmelden“. Wir schreiben Ihnen dann nicht mehr."
-  ].join("\n");
-  var DEFAULT_PERSONAL = "Da {firma} in der Region tätig ist, könnte ein Austausch mit unseren Studierenden für beide Seiten interessant sein.";
+    "Mit freundlichen Grüßen"
+  ].concat(SIGNATURE).join("\n");
+  var TEAM_INTRO = "ich schreibe Ihnen im Namen des Partnerschaftsteams des East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.";
+  var OLD_BODIES = [OLD_BODY, OLD_BODY.replace(/^mein Name ist.*$/m, TEAM_INTRO)];
   var EXAMPLE = [
     "firma;email;anrede;titel;vorname;nachname;persoenlich",
     "Muster Logistik GmbH;l.wagner@muster-logistik.example;Frau;Dr.;Lena;Wagner;Uns hat beeindruckt, wie {firma} den Standort Heilbronn mit Partnern in Shanghai verbindet.",
@@ -282,8 +300,9 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
       S.sender = Object.assign(clone(DEF.sender), o.sender || {});
       S.auto = Object.assign(clone(DEF.auto), o.auto || {});
       if (!Array.isArray(S.rows)) S.rows = [];
-      /* kurzzeitig ausgelieferte Team-Variante wieder auf die persönliche Vorlage zurückstellen */
-      if (S.body === BODY.replace(INTRO, TEAM_INTRO)) S.body = BODY;
+      /* unveränderte alte Vorlagen und die kurzzeitige Team-Variante auf die aktuelle Vorlage umstellen */
+      if (OLD_BODIES.indexOf(S.body) !== -1) S.body = BODY;
+      if (S.subject === OLD_SUBJECT) S.subject = SUBJECT;
       if (S.sender.name === "Partnerschaftsteam" && !S.sender.role) { S.sender.name = DEF.sender.name; S.sender.role = DEF.sender.role; }
     }
   } catch (e) { storageOk = false; }
