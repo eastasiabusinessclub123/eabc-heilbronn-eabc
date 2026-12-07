@@ -131,7 +131,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
     <div class="step-h"><span class="num" aria-hidden="true">一</span><div><h2 id="h1s">Absender</h2><p>Diese Angaben stehen in Gruß und Signatur.</p></div></div>
     <div class="grid2">
       <label class="f">Name<input type="text" id="sName" autocomplete="name"></label>
-      <label class="f">Rolle<input type="text" id="sRole"></label>
+      <label class="f">Rolle (optional)<input type="text" id="sRole"></label>
       <label class="f">Absenderadresse<input type="email" id="sEmail" autocomplete="email"></label>
       <label class="f">Website <small>(optional, leer = Zeile fällt weg)</small><input type="url" id="sWeb"></label>
     </div>
@@ -230,10 +230,12 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   var FIELDS = ["firma", "email", "anrede", "titel", "vorname", "nachname", "persoenlich"];
   var KNOWN = ["firma", "anrede_zeile", "persoenlich", "absender_name", "absender_rolle", "absender_email", "website"];
   var SUBJECT = "Kurze Anfrage: Studierende des TUM Campus Heilbronn und {firma}";
+  var OLD_INTRO = "mein Name ist {absender_name}, ich bin {absender_rolle} beim East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.";
+  var INTRO = "ich schreibe Ihnen im Namen des Partnerschaftsteams des East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.";
   var BODY = [
     "{anrede_zeile}",
     "",
-    "mein Name ist {absender_name}, ich bin {absender_rolle} beim East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.",
+    INTRO,
     "",
     "{persoenlich}",
     "",
@@ -268,7 +270,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
 
   /* ------------------------------------------------------------ state */
   var DEF = {
-    sender: { name: "Daniel", role: "Founder · Head of Partnerships", email: "eastasiabusinessclub@gmail.com", website: "https://eastasiabusinessclub123.github.io/eabc-heilbronn-eabc/" },
+    sender: { name: "Partnerschaftsteam", role: "", email: "eastasiabusinessclub@gmail.com", website: "https://eastasiabusinessclub123.github.io/eabc-heilbronn-eabc/" },
     subject: SUBJECT, body: BODY, rows: [], sel: null, via: "gmail", auto: { clientId: "", delay: 45, max: 20 }
   };
   var storageOk = true, S = clone(DEF);
@@ -280,6 +282,9 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
       S.sender = Object.assign(clone(DEF.sender), o.sender || {});
       S.auto = Object.assign(clone(DEF.auto), o.auto || {});
       if (!Array.isArray(S.rows)) S.rows = [];
+      /* alte Vorlage mit persönlichem Namen automatisch auf die Team-Variante umstellen */
+      if (S.body === BODY.replace(INTRO, OLD_INTRO)) S.body = BODY;
+      if (S.sender.name === "Daniel" && S.sender.role === "Founder · Head of Partnerships") { S.sender.name = DEF.sender.name; S.sender.role = DEF.sender.role; }
     }
   } catch (e) { storageOk = false; }
   function save() {
@@ -612,7 +617,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
     var from = S.sender.email.replace(/[\r\n<>]/g, "");
     var body = b64utf8(m.body.replace(/\n/g, "\r\n")).replace(/.{1,76}/g, "$&\r\n");
     var mime = [
-      "From: " + hdr(S.sender.name) + " <" + from + ">",
+      "From: " + hdr(S.sender.name.trim() ? S.sender.name.trim() + " · East Asia Business & Culture Club" : "East Asia Business & Culture Club") + " <" + from + ">",
       "To: " + m.to.replace(/[\r\n<>]/g, ""),
       "Subject: " + hdr(m.subject),
       "MIME-Version: 1.0",
