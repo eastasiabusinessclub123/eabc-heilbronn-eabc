@@ -240,6 +240,8 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
     "",
     "Falls Sie keine weiteren Nachrichten von uns wünschen, antworten Sie kurz mit „Abmelden“. Wir schreiben Ihnen dann nicht mehr."
   ];
+  var ASK = "Wir befinden uns noch in der Gründung und knüpfen gerade erste Kontakte. Deshalb wollte ich ganz unverbindlich fragen, ob bei {firma} grundsätzlich Interesse besteht, in Zukunft mit uns zusammenzuarbeiten, zum Beispiel in Form eines Vortrags oder eines Austauschs mit unseren Studierenden.";
+  var PREV_ASK = "Ich wollte ganz unverbindlich fragen, ob bei {firma} grundsätzlich Interesse an einem Austausch mit unseren Studierenden besteht, zum Beispiel in Form eines kurzen Vortrags oder eines Gesprächs. Wie das genau aussehen könnte, würden wir gern gemeinsam mit Ihnen überlegen.";
   var BODY = [
     "{anrede_zeile}",
     "",
@@ -247,7 +249,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
     "",
     "{persoenlich}",
     "",
-    "Ich wollte ganz unverbindlich fragen, ob bei {firma} grundsätzlich Interesse an einem Austausch mit unseren Studierenden besteht, zum Beispiel in Form eines kurzen Vortrags oder eines Gesprächs. Wie das genau aussehen könnte, würden wir gern gemeinsam mit Ihnen überlegen.",
+    ASK,
     "",
     "Über eine kurze Rückmeldung würde ich mich sehr freuen, auch wenn es gerade nicht passt.",
     "",
@@ -273,7 +275,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
     "Mit freundlichen Grüßen"
   ].concat(SIGNATURE).join("\n");
   var TEAM_INTRO = "ich schreibe Ihnen im Namen des Partnerschaftsteams des East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.";
-  var OLD_BODIES = [OLD_BODY, OLD_BODY.replace(/^mein Name ist.*$/m, TEAM_INTRO)];
+  var OLD_BODIES = [OLD_BODY, OLD_BODY.replace(/^mein Name ist.*$/m, TEAM_INTRO), BODY.replace(ASK, PREV_ASK)];
   var EXAMPLE = [
     "firma;email;anrede;titel;vorname;nachname;persoenlich",
     "Muster Logistik GmbH;l.wagner@muster-logistik.example;Frau;Dr.;Lena;Wagner;Uns hat beeindruckt, wie {firma} den Standort Heilbronn mit Partnern in Shanghai verbindet.",
