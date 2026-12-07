@@ -140,10 +140,12 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   <!-- 二 -->
   <section class="card" aria-labelledby="h2s">
     <div class="step-h"><span class="num" aria-hidden="true">二</span><div><h2 id="h2s">Anschreiben</h2><p>Platzhalter in geschweiften Klammern werden pro Firma ersetzt.</p></div></div>
-    <label class="f">Betreff<input type="text" id="subject"></label>
+    <label class="f">Sprache der Mail<select id="lang"><option value="en">English</option><option value="de">Deutsch</option></select></label>
+    <label class="f" style="margin-top:14px">Betreff<input type="text" id="subject"></label>
     <label class="f" style="margin-top:14px">Text<textarea id="body" spellcheck="true"></textarea></label>
     <div class="chips" role="group" aria-label="Platzhalter einfügen" id="chips"></div>
     <p class="msg warn" id="tplWarn" hidden></p>
+    <p class="msg" id="langMsg" hidden>Du hast den Text selbst geändert, deshalb bleibt er stehen. Anrede und Abmeldewort folgen der neuen Sprache. „Auf Vorlage zurücksetzen“ lädt die Vorlage in dieser Sprache.</p>
     <div class="row"><button type="button" class="btn quiet" id="resetTpl">Auf Vorlage zurücksetzen</button></div>
   </section>
 
@@ -276,6 +278,37 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   ].concat(SIGNATURE).join("\n");
   var TEAM_INTRO = "ich schreibe Ihnen im Namen des Partnerschaftsteams des East Asia Business & Culture Club, einer studentischen Initiative in Gründung am TUM Campus Heilbronn. Wir bringen Studierende mit China und Ostasien in Kontakt – kulturell und beruflich.";
   var OLD_BODIES = [OLD_BODY, OLD_BODY.replace(/^mein Name ist.*$/m, TEAM_INTRO), BODY.replace(ASK, PREV_ASK)];
+  var SUBJECT_EN = "Non-binding enquiry: exchange with students at TUM Campus Heilbronn";
+  var BODY_EN = [
+    "{anrede_zeile}",
+    "",
+    "My name is {absender_name}, and I am {absender_rolle} at the East Asia Business & Culture Club, a student initiative currently being founded at TUM Campus Heilbronn. We want to connect students with China and East Asia, both culturally and professionally.",
+    "",
+    "{persoenlich}",
+    "",
+    "We are still in the founding phase and are just making our first contacts. So I wanted to ask, without any obligation, whether {firma} might generally be interested in working with us in the future, for example through a talk or an exchange with our students.",
+    "",
+    "I would be very grateful for a short reply, even if the timing is not right at the moment.",
+    "",
+    "Best regards",
+    "{absender_name}",
+    "{absender_rolle}",
+    "East Asia Business & Culture Club · TUM Campus Heilbronn",
+    "{absender_email}",
+    "{website}",
+    "",
+    "If you would prefer not to hear from us again, simply reply with \u201cUnsubscribe\u201d and we will not contact you again."
+  ].join("\n");
+  var TPL = {
+    en: { subject: SUBJECT_EN, body: BODY_EN, personal: "As {firma} is active in our region, you came to mind straight away.", unsub: "Unsubscribe" },
+    de: { subject: SUBJECT, body: BODY, personal: DEFAULT_PERSONAL, unsub: "Abmelden" }
+  };
+  function isDefaultTpl() {
+    var b = S.body, sj = S.subject;
+    var bodyDef = b === BODY || b === BODY_EN || OLD_BODIES.indexOf(b) !== -1;
+    var subjDef = sj === SUBJECT || sj === SUBJECT_EN || sj === OLD_SUBJECT;
+    return bodyDef && subjDef;
+  }
   var EXAMPLE = [
     "firma;email;anrede;titel;vorname;nachname;persoenlich",
     "Muster Logistik GmbH;l.wagner@muster-logistik.example;Frau;Dr.;Lena;Wagner;Uns hat beeindruckt, wie {firma} den Standort Heilbronn mit Partnern in Shanghai verbindet.",
@@ -291,7 +324,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   /* ------------------------------------------------------------ state */
   var DEF = {
     sender: { name: "Daniel", role: "Founder · Head of Partnerships", email: "eastasiabusinessclub@gmail.com", website: "https://eastasiabusinessclub123.github.io/eabc-heilbronn-eabc/" },
-    subject: SUBJECT, body: BODY, rows: [], sel: null, via: "gmail", auto: { clientId: "", delay: 45, max: 20 }
+    lang: "en", subject: SUBJECT_EN, body: BODY_EN, rows: [], sel: null, via: "gmail", auto: { clientId: "", delay: 45, max: 20 }
   };
   var storageOk = true, S = clone(DEF);
   try {
@@ -305,6 +338,12 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
       /* unveränderte alte Vorlagen und die kurzzeitige Team-Variante auf die aktuelle Vorlage umstellen */
       if (OLD_BODIES.indexOf(S.body) !== -1) S.body = BODY;
       if (S.subject === OLD_SUBJECT) S.subject = SUBJECT;
+      /* vor der Sprachwahl gespeichert: unveränderte deutsche Vorlage -> Englisch, eigener Text bleibt Deutsch */
+      if (!o.lang) {
+        if (S.body === BODY && S.subject === SUBJECT) { S.lang = "en"; S.subject = SUBJECT_EN; S.body = BODY_EN; }
+        else S.lang = "de";
+      }
+      if (!TPL[S.lang]) S.lang = "en";
       if (S.sender.name === "Partnerschaftsteam" && !S.sender.role) { S.sender.name = DEF.sender.name; S.sender.role = DEF.sender.role; }
     }
   } catch (e) { storageOk = false; }
@@ -322,6 +361,12 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   }
   function greeting(r) {
     var n = (r.nachname || "").trim(), t = (r.titel || "").trim(), v = (r.vorname || "").trim(), a = anredeOf(r.anrede);
+    if (S.lang === "en") {
+      var te = t.replace(/\.$/, "");
+      if (n && a) return "Dear " + (te || (a === "Frau" ? "Ms" : "Mr")) + " " + n + ",";
+      if (n) return "Dear " + [te, v, n].filter(Boolean).join(" ") + ",";
+      return "Dear Sir or Madam,";
+    }
     if (n && a === "Frau") return "Sehr geehrte Frau " + (t ? t + " " : "") + n + ",";
     if (n && a === "Herr") return "Sehr geehrter Herr " + (t ? t + " " : "") + n + ",";
     if (n) return "Guten Tag " + [t, v, n].filter(Boolean).join(" ") + ",";
@@ -330,7 +375,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   function fill(tpl, v) { return String(tpl).replace(/\{([A-Za-z_äöüÄÖÜß]+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(v, k) ? v[k] : m; }); }
   function varsFor(r) {
     var firma = (r.firma || "").trim();
-    var p = (r.persoenlich || "").trim() || DEFAULT_PERSONAL;
+    var p = (r.persoenlich || "").trim() || TPL[S.lang].personal;
     return {
       firma: firma, anrede_zeile: greeting(r), persoenlich: fill(p, { firma: firma }),
       absender_name: S.sender.name.trim(), absender_rolle: S.sender.role.trim(), absender_email: S.sender.email.trim(), website: S.sender.website.trim()
@@ -433,6 +478,14 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   bindField("sRole", function () { return S.sender.role; }, function (v) { S.sender.role = v; });
   bindField("sEmail", function () { return S.sender.email; }, function (v) { S.sender.email = v.trim(); });
   bindField("sWeb", function () { return S.sender.website; }, function (v) { S.sender.website = v; });
+  $("lang").value = S.lang;
+  $("lang").addEventListener("change", function () {
+    var keep = !isDefaultTpl();
+    S.lang = $("lang").value;
+    if (!keep) { S.subject = TPL[S.lang].subject; S.body = TPL[S.lang].body; $("subject").value = S.subject; $("body").value = S.body; }
+    $("langMsg").hidden = !keep;
+    save(); refresh();
+  });
   bindField("subject", function () { return S.subject; }, function (v) { S.subject = v; });
   bindField("body", function () { return S.body; }, function (v) { S.body = v; });
 
@@ -457,7 +510,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
     });
   }
   armed($("resetTpl"), "Wirklich zurücksetzen? Nochmal klicken", function () {
-    S.subject = SUBJECT; S.body = BODY; $("subject").value = S.subject; $("body").value = S.body; save(); refresh();
+    S.subject = TPL[S.lang].subject; S.body = TPL[S.lang].body; $("subject").value = S.subject; $("body").value = S.body; save(); refresh();
   });
   armed($("clearBtn"), "Wirklich alle Firmen löschen? Nochmal klicken", function () {
     S.rows = []; S.sel = null; save(); refresh(); say("actMsg", "Liste gelöscht.", "ok");
@@ -644,7 +697,7 @@ footer { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
       "MIME-Version: 1.0",
       "Content-Type: text/plain; charset=UTF-8",
       "Content-Transfer-Encoding: base64",
-      "List-Unsubscribe: <mailto:" + from + "?subject=Abmelden>",
+      "List-Unsubscribe: <mailto:" + from + "?subject=" + TPL[S.lang].unsub + ">",
       "", body
     ].join("\r\n");
     return b64utf8(mime).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
